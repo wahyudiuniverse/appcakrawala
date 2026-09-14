@@ -8188,6 +8188,7 @@ class Employees extends MY_Controller
 		$id = $this->uri->segment(4);
 		// $id = '5700';
 		$result = $this->Employees_model->read_employee_info_by_nik($id);
+		$jumlah_blast_email = $this->Employees_model->get_jumlah_blast_email($id);
 		if (is_null($result)) {
 			redirect('admin/employees');
 		}
@@ -8500,6 +8501,7 @@ class Employees extends MY_Controller
 			'button_resign' => $button_resign,
 
 			//Data Diri
+			'jumlah_blast_email' => $jumlah_blast_email,
 			'first_name' => strtoupper($result[0]->first_name),
 			'gender' => $result[0]->gender,
 			'gender_name' => $gender_name,

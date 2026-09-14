@@ -1063,6 +1063,23 @@ class Employees_model extends CI_Model
 		}
 	}
 
+	function get_jumlah_blast_email($nip)
+	{
+		if ($nip == null) {
+			return 0;
+		} else if ($nip == 0) {
+			return 0;
+		} else {
+			//hitung jumlah kontrak
+			$this->db->select('count(*) as allcount');
+			$this->db->from('log_blast_email');
+			$this->db->where('nip', $nip);
+			$query_count = $this->db->get()->row_array();
+
+			return $query_count['allcount'];
+		}
+	}
+
 	//update status blast
 	function update_status_blast($id)
 	{
