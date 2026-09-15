@@ -687,7 +687,7 @@ if(isset($_GET['jd']) && isset($_GET['company_id']) && $_GET['data']=='company')
     <button type="button" class="btn btn-secondary" data-dismiss="modal"><?php echo $this->lang->line('xin_close');?></button>
 
     <?php if($approver=='1' 
-      || $approver=='5725'  //widia 
+      || $approver=='45062' //azahra 
       || $approver=='17371' //fitri
       || $approver=='33113' //nabila
       || $approver=='29222' //anggun

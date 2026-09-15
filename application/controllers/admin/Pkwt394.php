@@ -389,31 +389,133 @@ class Pkwt394 extends MY_Controller
 
 							<tr>
 								<td>4.</td>
-								<td colspan="20">Mitra selama memberikan layanan jasanya kepada Perusahaan akan memperoleh Komisi Jasa sebesar :</td>
+								<td colspan="20">Mitra selama memberikan layanan jasanya kepada Perusahaan akan memperoleh Imbalan jasa sebagai berikut :</td>
+							</tr>
+
+
+
+							<tr>
+								<td colspan="0"></td>
+								<td colspan="1">•</td>
+								<td colspan="20">
+								<table cellpadding="2" cellspacing="0" border="0">
+									<tr>
+										<td colspan="2">Gaji Pokok</td>
+										<td colspan="10"> : <b>'.$basicpay.'</b> Per Bulan</td>
+									</tr>
+
+								</table></td>
+							</tr>
+							';
+
+
+						if($allowance_rent!="Rp 0"){	
+						$tbl_2 .= '
+
+							<tr>
+								<td colspan="0"></td>
+								<td colspan="1">•</td>
+								<td colspan="20">
+								<table cellpadding="2" cellspacing="0" border="0">
+									<tr>
+										<td colspan="02">Tunjangan Rental</td>
+										<td colspan="10"> : <b>'.$allowance_rent.'</b> Per Bulan</td>
+									</tr>
+
+								</table></td>
 							</tr>';
+						}
+
+
+						if($allowance_komunikasi!="Rp 0"){	
+						$tbl_2 .= '
+							<tr>
+								<td colspan="0"></td>
+								<td colspan="1">•</td>
+								<td colspan="20">
+								<table cellpadding="2" cellspacing="0" border="0">
+									<tr>
+										<td colspan="2">Tunjangan Pulsa</td>
+										<td colspan="10"> : <b>'.$allowance_komunikasi.'</b> Per Bulan</td>
+									</tr>
+
+								</table></td>
+							</tr>';
+						}
+
+						if($allowance_operation!="Rp 0"){	
+						$tbl_2 .= '
+
+							<tr>
+								<td colspan="0"></td>
+								<td colspan="1">•</td>
+								<td colspan="20">
+								<table cellpadding="2" cellspacing="0" border="0">
+									<tr>
+										<td colspan="2">Tunjangan Operational</td>
+										<td colspan="10"> : <b>'.$allowance_operation.'</b> Per Bulan</td>
+									</tr>
+
+								</table></td>
+							</tr>';
+						}
+
+
+						if($allowance_meal!="Rp 0"){	
+						$tbl_2 .= '
+							<tr>
+								<td colspan="0"></td>
+								<td colspan="1">•</td>
+								<td colspan="20">
+								<table cellpadding="2" cellspacing="0" border="0">
+									<tr>
+										<td colspan="2">Tunjangan Makan</td>
+										<td colspan="10"> : <b>'.$allowance_meal.'</b> Per Bulan</td>
+									</tr>
+
+								</table></td>
+							</tr>';
+						}
+
+						if($allowance_transport!="Rp 0"){	
+						$tbl_2 .= '
+							<tr>
+								<td colspan="0"></td>
+								<td colspan="1">•</td>
+								<td colspan="20">
+								<table cellpadding="2" cellspacing="0" border="0">
+									<tr>
+										<td colspan="2">Tunjangan Makan</td>
+										<td colspan="10"> : <b>'.$allowance_transport.'</b> Per Bulan</td>
+									</tr>
+
+								</table></td>
+							</tr>';
+
+						}
 
 						$tbl_2 .= '
 
 							<tr>
 								<td colspan="0"></td>
 								<td colspan="1">•</td>
-								<td colspan="20"> '.$basicpay.' Upah diberikan sesuai dengan kehadiran '.$waktukerja.' Hari Kerja dalam 1 bulan kerja.</td>
-							</tr>
+								<td colspan="20"><table cellpadding="2" cellspacing="0" border="0">
+									<tr>
+										<td colspan="10">Komisi lain-lain berupa insentive dimana akan diberikan apabila mencapai target sesuai dengan skema yang berlaku:</td>
+										<td colspan="0"></td>
+									</tr>
 
-							<tr>
-								<td colspan="0"></td>
-								<td colspan="1">•</td>
-								<td colspan="20"> '.$allowance_transport.' Uang Transport sesuai dengan kehadiran '.$waktukerja.' Hari Kerja dalam 1 bulan kerja.</td>
+								</table> </td>
 							</tr>
 
 							<br>
 
 							<tr>
 								<td>5.</td>
-								<td colspan="20">Bagi mitra yang tidak didaftarkan BPJS (Kesehatan/Ketenagakerjaan) oleh pihak perusahaan, Apabila terjadi kecelakaan kerja/disaat jam kerja atau Mitra dan Anggota keluarga Mitra sakit atau masuk ke Rumah Sakit maka biaya akan menjadi beban pribadi Mitra dan tidak menjadi beban perusahan.</td>
+								<td colspan="20">Mitra selama bekerja didaftarkan BPJS Ketenagakerjaan oleh pihak perusahaan berupa jaminan JKK (Jaminan Kecelakaan Kerja) dan JKM (Jaminan Kematian ).</td>
 							</tr>
-
-							<br>
+							
+							<br><br><br><br><br>
 							<tr>
 								<td>6.</td>
 								<td colspan="20">Apabila saya mitra yang bertugas membawa barang ataupun uang maka saya bertanggung jawab penuh terhadap product / barang maupun uang yang menjadi tanggung jawab saya sebagai sales / motorist , apabila dikemudian hari terdapat kerusakan ataupun kehilangan barang/product akan menjadi tanggung jawab pribadi. Apabila kehilangan uang yang sengaja dilakukan oleh karyawan tersebut (lalai) akan menjadi tanggung jawab pribadi kecuali karyawan mengalami kejadian perampokan.</td>
@@ -425,12 +527,9 @@ class Pkwt394 extends MY_Controller
 								<td colspan="20">Apabila saya mitra yang bertugas membawa kendaraan (mobil/motor) operasional/milik perusahaan lalu mengalami kerusakan maka beban kerusakan tidak ditanggung oleh perusahaan/client melainkan saya sendiri selaku driver kendaraan tersebut 100%</td>
 							</tr>
 							
-
 							<br>
-							<br>
-							
 							<tr>
-								<td>18.</td>
+								<td>8.</td>
 								<td colspan="20">Perjanjian Kemitraan ini dengan sendirinya akan berakhir apabila Mitra melakukan pelanggaran berat sebagai berikut :</td>
 							</tr>
 
@@ -452,7 +551,7 @@ class Pkwt394 extends MY_Controller
 							</tr>
 <br>
 							<tr>
-								<td colspan="20">Perjanjian Kemitraan ini berlaku sejak tanggal dimana kedua belah pihak telah menandatangani Perjanjian ini.</td>
+								<td colspan="10">Perjanjian Kemitraan ini berlaku sejak tanggal dimana kedua belah pihak telah menandatangani Perjanjian ini.</td>
 								<td colspan="0"></td>
 								<td colspan="0"></td>
 							</tr>
@@ -509,13 +608,163 @@ class Pkwt394 extends MY_Controller
 				
 				$pdf->writeHTML($tbl_ttd, true, false, false, false, '');
 
+				$tbl_kk = '
+				<br><br><br><br><br>
+				<br><br><br><br><br>
+				<br><br><br><br><br>
+				<br><br><br><br><br>
+				<br><br><br><br><br>
+				<br><br><br><br><br>
+				<br><br><br><br><br>
 
+					<div style="text-align: center; text-justify: inter-word;">
+						<b><u>KOMITMEN KERJA</u></b>
+					</div>
+				<br>
+
+				<table cellpadding="2" cellspacing="0" border="0" style="text-align: justify; text-justify: inter-word;">
+							<tr>
+								<td>Yang bertanda tangan dibawah ini menerangkan bahwa :</td>
+							</tr>
+
+				</table>
+
+				<br>
+				<br>
+
+				<table cellpadding="2" cellspacing="0" border="0">
+					<tr>
+						<td></td>
+						<td colspan="2">NIP</td>
+						<td colspan="10"> : <b>'.$employee_id.'</b></td>
+					</tr>
+					<tr>
+						<td></td>
+						<td colspan="2">Nama</td>
+						<td colspan="10"> : <b>'.$namalengkap.'</b></td>
+					</tr>
+
+					<tr>
+						<td></td>
+						<td colspan="2">Jabatan</td>
+						<td colspan="10"> : <b>'.$jabatan.'</b></td>
+					</tr>
+					<tr>
+						<td></td>
+						<td colspan="2">Project</td>
+						<td colspan="10"> : <b>'.$client.'</b></td>
+					</tr>
+
+
+					<tr>
+						<td></td>
+						<td colspan="10">dalam hal ini bertindak untuk dan atas nama diri sendiri, selanjutnya dalam perjanjian kemitraan ini disebut <b>Mitra</b></td>
+						<td colspan="0"></td>
+					</tr>
+
+				</table>
+				<br>
+				<br>
+
+
+				<table cellpadding="2" cellspacing="0" border="0" style="text-align: justify; text-justify: inter-word;">
+							<tr>
+								<td>Bersama surat ini saya berkomitmen untuk / apabila :</td>
+							</tr>			
+				</table>
+				<br>
+
+
+				<table cellpadding="2" cellspacing="0" border="0" style="text-align: justify;">
+							<tr>
+								<td>1.</td>
+								<td colspan="20">Bekerja sesuai dengan target harian yaitu visit 15 toko per hari</td>
+							</tr>
+
+							<tr>
+								<td>2.</td>
+								<td colspan="20">Bersedia tidak dibayar jika tidak mencapai target visit harian di hari tersebut.</td>
+							</tr>
+							
+							<tr>
+								<td>3.</td>
+								<td colspan="20">Bersedia menjalankan segala macam ketentuan kerja atau SOP yang berlaku.</td>
+							</tr>
+							<tr>
+								<td>4.</td>
+								<td colspan="20">Bersedia menjaga nama baik perusahaan penyedia jasa maupun brand dengan tidak berbuat hal – hal yang merugikan atau mencoreng saat kerja.</td>
+							</tr>
+							<tr>
+								<td>5.</td>
+								<td colspan="20">Bertanggung jawab untuk menjaga dan tidak merusak segala macam inventaris kerja.</td>
+							</tr>
+
+							<tr>
+								<td>6.</td>
+								<td colspan="20">Mengerjakan report kerja sesuai dengan arahan yang telah disampaikan.</td>
+							</tr>
+							<tr>
+								<td>7.</td>
+								<td colspan="20">Absen kerja dimulai pukul 08.00 WIB di toko pertama.</td>
+							</tr>
+							<tr>
+								<td>8.</td>
+								<td colspan="20">Bersedia bekerja 7 jam kerja 1 jam istirahat.</td>
+							</tr>
+							<tr>
+								<td>9.</td>
+								<td colspan="20">Hari kerja Senin – Sabtu dan libur pada hari Minggu.</td>
+							</tr>
+							<tr>
+								<td>10.</td>
+								<td colspan="20">Bersedia menerima sanksi sesuai aturan Perusahaan apabila melanggar SOP pekerjaan.</td>
+							</tr>
+				</table>
+				<br>
+				<br>
+				<table cellpadding="2" cellspacing="0" border="0" style="text-align: justify; text-justify: inter-word;">
+							<tr>
+								<td>Demikian surat komitmen ini dibuat untuk dapat dipergunakan dengan sebagaimana semestinya
+								</td>
+							</tr>			
+				</table>
+				<br><br><br>
+
+
+						<table cellpadding="2" cellspacing="0" border="0">
+
+							<tr>
+								<td>Mengetahui,</td>
+								<td></td>
+							</tr>
+							<tr>
+								<td>PT. SIPRAMA CAKRAWALA</td>
+								<td></td>
+							</tr>
+
+							<tr>
+								<td>
+								<br><br><b><br><br><br><br><u>.......................................</u></b></td>
+								<td></td>
+							</tr>
+
+							<tr>
+								<td>Karyawan</td>
+								<td></td>
+							</tr>
+
+						</table>
+
+
+
+				<br>';
+
+				$pdf->writeHTML($tbl_kk, true, false, false, false, '');
 			
 				// $fname = strtolower($fname);
 				// $pay_month = strtolower(date("F Y"));
 				//Close and output PDF document
 				ob_start();
-				// $pdf->Output('pkwt_'.$fname.'_'.$pay_month.'.pdf', 'I');
 				$pdf->Output('pkwt_'.$namalengkap.'_'.$nomorsurat.'.pdf', 'I');
 				ob_end_flush();
 

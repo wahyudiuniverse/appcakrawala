@@ -1171,9 +1171,12 @@ class Employee_request_hrd extends MY_Controller
 		$company_id 				= $employee_request[0]->company_id;
 		$location_id 				= $employee_request[0]->location_id;
 		$project 						= $employee_request[0]->project;
+		$project_name				= $this->Employees_model->get_nama_project($project);
 		$sub_project 				= $employee_request[0]->sub_project;
+		$sub_project_name				= $this->Employees_model->get_nama_sub_project($sub_project);
 		$department 				= $employee_request[0]->department;
 		$posisi 						= $employee_request[0]->posisi;
+		$posisi_name 					= $this->Employees_model->get_nama_jabatan($posisi);
 
 		$gender 						= $employee_request[0]->gender;
 		$agama 							= $employee_request[0]->agama;
@@ -1253,15 +1256,19 @@ class Employee_request_hrd extends MY_Controller
 		if ($company_id == '2') {
 			$pkwt_hr = 'E-PKWT-JKT/SC-HR/';
 			$spb_hr = 'E-SPB-JKT/SC-HR/';
+			$company_name = 'PT. SIPRAMA CAKRAWALA';
 		} else if ($company_id == '3') {
 			$pkwt_hr = 'E-PKWT-JKT/KAC-HR/';
 			$spb_hr = 'E-SPB-JKT/KAC-HR/';
+			$company_name = 'PT. KRISTA AULIA CAKRAWALA';
 		} else if ($company_id == '4') {
-			$pkwt_hr = 'E-PKWT-JKT/KAC-HR/';
-			$spb_hr = 'E-SPB-JKT/KAC-HR/';
+			$pkwt_hr = 'E-PKWT-JKT/MATA-HR/';
+			$spb_hr = 'E-SPB-JKT/MATA-HR/';
+			$company_name = 'PT. MATA CAKRAWALA';
 		} else {
 			$pkwt_hr = 'E-PKWT-JKT/DNA-HR/';
 			$spb_hr = 'E-SPB-JKT/DNA-HR/';
+			$company_name = 'PT. DAICHI NUSANTARA AMARTA';
 		}
 
 		$count_pkwt = $this->Xin_model->count_pkwt();
@@ -1375,10 +1382,13 @@ class Employee_request_hrd extends MY_Controller
 
 			$data = array(
 				'uniqueid' 							=> $unicode,
-				'employee_id' 					=> $employee_id,
+				'employee_id' 						=> $employee_id,
+				'fullname' 						=> $fullname,
 				'docid'									=> $docid,
 				'project' 							=> $project,
+				'project_name' 						=> $project_name,
 				'sub_project'						=> $sub_project,
+				'sub_project_name'						=> $sub_project_name,
 				'from_date'	 						=> $contract_start,
 				'to_date' 							=> $contract_end,
 				'no_surat' 							=> $nomor_surat,
@@ -1434,7 +1444,6 @@ class Employee_request_hrd extends MY_Controller
 				'approve_nom_date'			=> $approved_nomon,
 				'approve_hrd'						=> $session['user_id'],
 				'approve_hrd_date'			=> date('Y-m-d h:i:s'),
-
 
 							'sign_nip'							=> '21541934',
 							'sign_fullname'					=> 'MARLIA ULFA',
@@ -1567,24 +1576,56 @@ class Employee_request_hrd extends MY_Controller
 
 		$gaji_pokok				= $employee_request['gaji_pokok'];
 		$allow_jabatan			= $employee_request['allow_jabatan'];
+		$allow_skill			= $employee_request['allow_skill'];
 		$allow_area				= $employee_request['allow_area'];
 		$allow_masakerja		= $employee_request['allow_masakerja'];
-		$allow_trans_meal		= $employee_request['allow_trans_meal'];
-		$allow_trans_rent		= $employee_request['allow_trans_rent'];
 		$allow_konsumsi			= $employee_request['allow_konsumsi'];
 		$allow_transport		= $employee_request['allow_transport'];
-		$allow_comunication		= $employee_request['allow_comunication'];
-		$allow_device			= $employee_request['allow_device'];
-		$allow_residence_cost	= $employee_request['allow_residence_cost'];
 		$allow_rent				= $employee_request['allow_rent'];
+		$allow_comunication		= $employee_request['allow_comunication'];
 		$allow_parking			= $employee_request['allow_parking'];
-		$allow_medicine		= $employee_request['allow_medicine'];
+		$allow_residence_cost	= $employee_request['allow_residence_cost'];
 		$allow_akomodsasi		= $employee_request['allow_akomodsasi'];
+		$allow_device			= $employee_request['allow_device'];
 		$allow_kasir			= $employee_request['allow_kasir'];
+		$allow_trans_meal		= $employee_request['allow_trans_meal'];
+		$allow_trans_rent		= $employee_request['allow_trans_rent'];
+		$allow_medicine			= $employee_request['allow_medicine'];
+		$allow_grooming			= $employee_request['allow_grooming'];
+		$allow_kehadiran		= $employee_request['allow_kehadiran'];
 		$allow_operational		= $employee_request['allow_operational'];
-		$allow_skill			= $employee_request['allow_skill'];
 		$allow_training			= $employee_request['allow_training'];
+		$allow_kinerja			= $employee_request['allow_kinerja'];
+		$allow_disiplin			= $employee_request['allow_disiplin'];
+		$allow_others			= $employee_request['allow_others'];
+		$allow_pph				= $employee_request['allow_pph'];
 
+
+		$dm_allow_jabatan			= $employee_request['dm_allow_jabatan'];
+		$dm_allow_skill				= $employee_request['dm_allow_skill'];
+		$dm_allow_area				= $employee_request['dm_allow_area'];
+		$dm_allow_masakerja			= $employee_request['dm_allow_masakerja'];
+		$dm_allow_konsumsi			= $employee_request['dm_allow_konsumsi'];
+		$dm_allow_transport			= $employee_request['dm_allow_transport'];
+		$dm_allow_rent				= $employee_request['dm_allow_rent'];
+		$dm_allow_comunication		= $employee_request['dm_allow_comunication'];
+		$dm_allow_park				= $employee_request['dm_allow_park'];
+		$dm_allow_residance			= $employee_request['dm_allow_residance'];
+		$dm_allow_akomodasi			= $employee_request['dm_allow_akomodasi'];
+		$dm_allow_device			= $employee_request['dm_allow_device'];
+		$dm_allow_kasir				= $employee_request['dm_allow_kasir'];
+		$dm_allow_transmeal			= $employee_request['dm_allow_transmeal'];
+		$dm_allow_transrent			= $employee_request['dm_allow_transrent'];
+		$dm_allow_medicine			= $employee_request['dm_allow_medicine'];
+		$dm_allow_grooming			= $employee_request['dm_allow_grooming'];
+		$dm_allow_kehadiran			= $employee_request['dm_allow_kehadiran'];
+		$dm_allow_operational		= $employee_request['dm_allow_operational'];
+		$dm_allow_training			= $employee_request['dm_allow_training'];
+		$dm_allow_kinerja			= $employee_request['dm_allow_kinerja'];
+		$dm_allow_disiplin			= $employee_request['dm_allow_disiplin'];
+		$dm_allow_others			= $employee_request['dm_allow_others'];
+		$dm_allow_pph				= $employee_request['dm_allow_pph'];
+		
 		$cut_start 				= $employee_request['cut_start'];
 		$cut_off				= $employee_request['cut_off'];
 		$date_payment 			= $employee_request['date_payment'];
@@ -1737,23 +1778,28 @@ class Employee_request_hrd extends MY_Controller
 
 				'basic_salary' 				=> $gaji_pokok,
 				'allow_jabatan' 			=> $allow_jabatan,
+				'allow_skill'				=> $allow_skill,
 				'allow_area' 				=> $allow_area,
 				'allow_masakerja' 			=> $allow_masakerja,
-				'allow_trans_meal'			=> $allow_trans_meal,
-				'allow_trans_rent'			=> $allow_trans_rent,
 				'allow_konsumsi'			=> $allow_konsumsi,
 				'allow_transport'			=> $allow_transport,
-				'allow_comunication'		=> $allow_comunication,
-				'allow_device'				=> $allow_device,
-				'allow_residence_cost'		=> $allow_residence_cost,
 				'allow_rent'				=> $allow_rent,
+				'allow_comunication'		=> $allow_comunication,
 				'allow_parking'				=> $allow_parking,
-				'allow_medicine'			=> $allow_medicine,
+				'allow_residence_cost'		=> $allow_residence_cost,
 				'allow_akomodsasi'			=> $allow_akomodsasi,
+				'allow_device'				=> $allow_device,
 				'allow_kasir'				=> $allow_kasir,
+				'allow_trans_meal'			=> $allow_trans_meal,
+				'allow_trans_rent'			=> $allow_trans_rent,
+				'allow_medicine'			=> $allow_medicine,
+				'allow_grooming'			=> $allow_grooming,
+				'allow_kehadiran'			=> $allow_kehadiran,
 				'allow_operational'			=> $allow_operational,
-				'allow_skill'				=> $allow_skill,
 				'allow_training'			=> $allow_training,
+				'allow_kinerja'				=> $allow_kinerja,
+				'allow_disiplin'			=> $allow_disiplin,
+				'allow_others'				=> $allow_others,
 
 				'cut_start' 				=> $cut_start,
 				'cut_off'					=> $cut_off,
@@ -1794,42 +1840,54 @@ class Employee_request_hrd extends MY_Controller
 				'start_period_payment'		=> $cut_start,
 				'end_period_payment'		=> $cut_off,
 				'basic_pay' 				=> $gaji_pokok,
-				'dm_allow_grade' 			=> 'Bulan',
+
 				'allowance_grade'			=> $allow_jabatan,
-				'dm_allow_area' 			=> 'Bulan',
-				'allowance_area'			=> $allow_area,
-				'dm_allow_masakerja' 		=> 'Bulan',
-				'allowance_masakerja' 		=> $allow_masakerja,
-				'dm_allow_transmeal' 		=> 'Bulan',
-				'allowance_transmeal' 		=> $allow_trans_meal,
-				'dm_allow_transrent' 		=> 'Bulan',
-				'allowance_transrent' 		=> $allow_trans_rent,
-				'dm_allow_meal' 			=> 'Bulan',
-				'allowance_meal' 			=> $allow_konsumsi,
-				'dm_allow_transport' 		=> 'Bulan',
-				'allowance_transport' 		=> $allow_transport,
-				'dm_allow_komunikasi' 		=> 'Bulan',
-				'allowance_komunikasi' 		=> $allow_comunication,
-				'dm_allow_laptop' 			=> 'Bulan',
-				'allowance_laptop' 			=> $allow_device,
-				'dm_allow_residance' 		=> 'Bulan',
-				'allowance_residance' 		=> $allow_residence_cost,
-				'dm_allow_rent' 			=> 'Bulan',
-				'allowance_rent' 			=> $allow_rent,
-				'dm_allow_park' 			=> 'Bulan',
-				'allowance_park' 			=> $allow_parking,
-				'dm_allow_medicine' 		=> 'Bulan',
-				'allowance_medicine' 		=> $allow_medicine,
-				'dm_allow_akomodasi' 		=> 'Bulan',
-				'allowance_akomodasi' 		=> $allow_akomodsasi,
-				'dm_allow_kasir' 			=> 'Bulan',
-				'allowance_kasir' 			=> $allow_kasir,
-				'dm_allow_operation' 		=> 'Bulan',
-				'allowance_operation' 		=> $allow_operational,
-				'dm_allow_skill' 			=> 'Bulan',
 				'allowance_skill' 			=> $allow_skill,
-				'dm_allow_training' 		=> 'Bulan',
+				'allowance_area'			=> $allow_area,
+				'allowance_masakerja' 		=> $allow_masakerja,
+				'allowance_meal' 			=> $allow_konsumsi,
+				'allowance_transport' 		=> $allow_transport,
+				'allowance_rent' 			=> $allow_rent,
+				'allowance_komunikasi' 		=> $allow_comunication,
+				'allowance_park' 			=> $allow_parking,
+				'allowance_residance' 		=> $allow_residence_cost,
+				'allowance_akomodasi' 		=> $allow_akomodsasi,
+				'allowance_laptop' 			=> $allow_device,
+				'allowance_kasir' 			=> $allow_kasir,
+				'allowance_transmeal' 		=> $allow_trans_meal,
+				'allowance_transrent' 		=> $allow_trans_rent,
+				'allowance_medicine' 		=> $allow_medicine,
+				'allowance_grooming' 		=> $allow_grooming,
+				'allowance_kehadiran' 		=> $allowance_kehadiran,
+				'allowance_operation' 		=> $allow_operational,
 				'allowance_training' 		=> $allow_training,
+				'allowance_kinerja' 		=> $allow_kinerja,
+				'allowance_disiplin' 		=> $allow_disiplin,
+				'allowance_others' 			=> $allow_others,
+
+				'dm_allow_grade' 			=> $dm_allow_jabatan,
+				'dm_allow_skill' 			=> $dm_allow_skill,
+				'dm_allow_area' 			=> $dm_allow_area,
+				'dm_allow_masakerja' 		=> $dm_allow_masakerja,
+				'dm_allow_meal' 			=> $dm_allow_konsumsi,
+				'dm_allow_transport' 		=> $dm_allow_transport,
+				'dm_allow_rent' 			=> $dm_allow_rent,
+				'dm_allow_komunikasi' 		=> $dm_allow_comunication,
+				'dm_allow_park' 			=> $dm_allow_park,
+				'dm_allow_residance' 		=> $dm_allow_residance,
+				'dm_allow_akomodasi' 		=> $dm_allow_akomodasi,
+				'dm_allow_laptop' 			=> $dm_allow_device,
+				'dm_allow_kasir' 			=> $dm_allow_kasir,
+				'dm_allow_transmeal' 		=> $dm_allow_transmeal,
+				'dm_allow_transrent' 		=> $dm_allow_transrent,
+				'dm_allow_medicine' 		=> $dm_allow_medicine,
+				'dm_allow_grooming' 		=> $dm_allow_grooming,
+				'dm_allow_kehadiran' 		=> $dm_allow_kehadiran,
+				'dm_allow_operation' 		=> $dm_allow_operational,
+				'dm_allow_training' 		=> $dm_allow_training,
+				'dm_allow_kinerja' 			=> $dm_allow_kinerja,
+				'dm_allow_disiplin' 		=> $dm_allow_disiplin,
+				'dm_allow_others' 			=> $dm_allow_others,
 				'img_esign'					=> $image_name,
 
 				'request_pkwt' 				=> $createdby,

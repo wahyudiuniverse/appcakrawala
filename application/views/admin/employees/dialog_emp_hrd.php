@@ -673,7 +673,7 @@ if (isset($_GET['jd']) && isset($_GET['company_id']) && $_GET['data'] == 'compan
 
 
 		<?php if (in_array('382', $role_resources_ids)) { ?>
-			<button type="submit" id="approve_new_emp" class="btn btn-primary save">APPROVE HRD</button>
+			<button type="submit" id="approve_new_emp" class="btn btn-primary save">APPROVE HRD x</button>
 		<?php } ?>
 
 	</div>

@@ -81,6 +81,12 @@ class Pkwt298 extends MY_Controller
 		if(is_null($pkwt)){
 			redirect('admin/');
 		}
+
+		// MARKETING SUPPORT
+		if ($pkwt[0]->jabatan=='128') {
+			redirect('admin/Pkwt298marsupp/view/'.$pkwt[0]->uniqueid);
+		}
+		
 		$employee_id = $pkwt[0]->employee_id;
 		$user = $this->Xin_model->read_user_by_employee_id($employee_id);
 		$bank = $this->Xin_model->read_user_bank($employee_id);

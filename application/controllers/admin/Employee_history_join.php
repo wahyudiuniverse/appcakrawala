@@ -153,6 +153,7 @@ class Employee_history_join extends MY_Controller {
 			'PENEMPATAN KERJA',
 			'IBU KANDUNG',
 			'TANGGAL BERGABUNG',
+			'GAPOK',
 			'APPROVE HRD'
 
 		];
