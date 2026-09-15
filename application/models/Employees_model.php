@@ -4695,6 +4695,9 @@ class Employees_model extends CI_Model
 					$view = '<button id="tesbutton" type="button" onclick="viewEmployee(' . $record->employee_id . ')" class="btn btn-xs btn-outline-twitter" >LIHAT PROFILE</button>';
 				}
 
+				
+				//get last pkwt
+				$pkwt_periode = $this->get_periode_pkwt($record->employee_id);
 				//send pin dan email
 				$button_send_pin = "";
 				$button_send_email = "";
@@ -4740,7 +4743,7 @@ class Employees_model extends CI_Model
 					"designation_name" => $nama_posisi . $nama_penempatan,
 					// "sub_project" 	=> strtoupper($this->get_nama_sub_project($record->sub_project_id)),
 					// "penempatan" => strtoupper($record->penempatan),
-					// "periode" => "<strong>Kontrak ke: " . $pkwt_periode['jumlah_kontrak'] . "</strong><br>" . $pkwt_periode['tanggal_kontrak'] . $pkwt_periode['draft_kontrak'] . $pkwt_periode['button_kontrak'] . $pkwt_periode['button_upload_ttd'] . $pkwt_periode['button_generate_pkwt'] . $pkwt_periode['status_blast'],
+					"periode" => "<strong>Kontrak ke: " . $pkwt_periode['jumlah_kontrak'] . "</strong><br>" . $pkwt_periode['tanggal_kontrak'] . $pkwt_periode['draft_kontrak'] . $pkwt_periode['button_kontrak'] . $pkwt_periode['button_upload_ttd'] . $pkwt_periode['button_generate_pkwt'] . $pkwt_periode['status_blast'],
 					// "periode" => $button_lihat_kontrak,
 					// "periode" => $record->employee_id,
 					// "pincode" => $text_pin,

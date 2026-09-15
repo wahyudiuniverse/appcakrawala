@@ -624,6 +624,7 @@
 								<th>NAMA LENGKAP</th>
 								<th>PROJECT</th>
 								<th>POSISI</th>
+								<th>PKWT</th>
 							</tr>
 						</thead>
 					</table>
@@ -1070,6 +1071,10 @@
 						data: 'designation_name',
 						"orderable": false,
 					},
+					{
+						data: 'periode',
+						"orderable": false,
+					},
 				]
 		});
 
@@ -1401,6 +1406,10 @@
 					},
 					{
 						data: 'designation_name',
+						"orderable": false,
+					},
+					{
+						data: 'periode',
 						"orderable": false,
 					},
 				]
