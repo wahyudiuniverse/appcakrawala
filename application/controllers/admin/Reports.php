@@ -3722,6 +3722,7 @@ class Reports extends MY_Controller
 			'TUNJ. KEAHLIAN',
 			'TUNJ. OPERASIONAL',
 			'TUNJ. PELATIHAN',
+			'TUNJ. LAIN-LAIN',
 			'NO. PKWT',
 			'MULAI KONTRAK',
 			'AKHIR KONTRAK',

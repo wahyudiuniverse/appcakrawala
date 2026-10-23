@@ -912,6 +912,12 @@ class ImportExcel extends MY_Controller
 					//parse data from csv file line by line
 					while (($line = fgetcsv($csvFile, 1000, ';')) !== FALSE) {
 
+						$fullname = $this->Employees_model->get_nama_karyawan_by_nip($line[1]);
+						$company_name = $this->Employees_model->get_nama_company($line[4]);
+						$project_name = $this->Employees_model->get_nama_project($line[5]);
+						$sub_project_name = $this->Employees_model->get_nama_sub_project($line[6]);
+						$posisi_name = $this->Employees_model->get_nama_jabatan($line[3]);
+
 
 						$data = array(
 							// 'uploadid' 					=> $uploadid,
@@ -931,7 +937,6 @@ class ImportExcel extends MY_Controller
 						// $result = $this->Import_model->addratecardtemp($data);
 
 
-
 						$config['cacheable']	= true; //boolean, the default is true
 						$config['cachedir']		= './assets/'; //string, the default is application/cache/
 						$config['errorlog']		= './assets/'; //string, the default is application/logs/
@@ -941,7 +946,6 @@ class ImportExcel extends MY_Controller
 						$config['black']		= array(224, 255, 255); // array, default is array(255,255,255)
 						$config['white']		= array(70, 130, 180); // array, default is array(0,0,0)
 						$this->ciqrcode->initialize($config);
-
 
 
 						if ($line[9] == 1) {
@@ -997,8 +1001,8 @@ class ImportExcel extends MY_Controller
 							mkdir($dirpkwt, 0777, true);
 						}
 
-						$image_name = $yearmonth . '/esign_pkwt' . date('ymdHisv') . '.png'; //buat name dari qr code sesuai dengan nim
-						$domain = 'https://apps-cakrawala.com/esign/pkwt/' . $docid;
+						$image_name = $yearmonth . '/esign_pkwt' .$line[1]. date('ymdHisv') . '.png'; //buat name dari qr code sesuai dengan nim
+						$domain = 'https://apps-cakrawala.com/esign/pkwt/' . $unicode;
 						$params['data'] = $domain; //data yang akan di jadikan QR CODE
 						$params['level'] = 'H'; //H=High
 						$params['size'] = 10;
@@ -1007,22 +1011,27 @@ class ImportExcel extends MY_Controller
 
 
 
-
 						// INSERT TO PKWT
 
 						$data = array(
 							'uniqueid' 							=> $unicode,
+							'uploadid' 							=> $uploadid,
 							'employee_id' 						=> $line[1],
-							'docid'								=> $docid,
+							'fullname'							=> $fullname,
+							'docid'								=> $unicode,
 							'project' 							=> $line[5],
+							'project_name' 						=> $project_name,
 							'sub_project'						=> $line[6],
+							'sub_project_name'					=> $sub_project_name,
 							'from_date'	 						=> $line[10],
 							'to_date' 							=> $line[11],
 							'no_surat' 							=> $nomor_surat,
 							'no_spb' 							=> $nomor_surat_spb,
 							'waktu_kontrak' 					=> $line[12],
 							'company' 							=> $line[4],
+							'company_name'						=> $company_name,
 							'jabatan' 							=> $line[3],
+							'jabatan_name'						=> $posisi_name,
 							'penempatan' 						=> $line[7],
 							'hari_kerja' 						=> $line[13],
 							'tgl_payment'						=> $line[14],

@@ -5052,6 +5052,7 @@ class Employees_model extends CI_Model
 		$this->db->select('b.allowance_skill');
 		$this->db->select('b.allowance_operation');
 		$this->db->select('b.allowance_training');
+		$this->db->select('b.allowance_others');
 
 		$this->db->select('b.file_name');
 		$this->db->select('b.upload_pkwt');
@@ -5275,6 +5276,7 @@ class Employees_model extends CI_Model
 				$allow_skill 		= "**********";
 				$allow_ops 			= "**********";
 				$allow_training 	= "**********";
+				$allow_others 		= "**********";
 				$link_pkwt			= "**********";
 			} else {
 				$text_gaji 			= $record->basic_salary;
@@ -5297,6 +5299,7 @@ class Employees_model extends CI_Model
 				$allow_skill 		= $record->allowance_skill;
 				$allow_ops 			= $record->allowance_operation;
 				$allow_training 	= $record->allowance_training;
+				$allow_others 		= $record->allowance_others;
 				$link_pkwt			= $record->file_name;
 			}
 
@@ -5398,6 +5401,7 @@ class Employees_model extends CI_Model
 				$allow_skill,
 				$allow_ops,
 				$allow_training,
+				$allow_others,
 
 				$nomor_kontrak,
 				$awal_kontrak,
@@ -6240,6 +6244,7 @@ class Employees_model extends CI_Model
 		$this->db->select('xin_employees.ibu_kandung');
 		$this->db->select('xin_employees.date_of_joining');
 		$this->db->select('xin_employees.created_at');
+		$this->db->select('xin_employees.basic_salary');
 		$this->db->select('xin_employees.id_screening');
 
 		// $dbtraxes->where($kondisiDefaultQuery);
@@ -6284,6 +6289,7 @@ class Employees_model extends CI_Model
 				strtoupper($record->penempatan),
 				strtoupper($record->ibu_kandung),
 				strtoupper($record->date_of_joining),
+				strtoupper($record->basic_salary),
 				strtoupper($record->created_at . ' ' . $record->id_screening),
 
 			);
@@ -10493,7 +10499,7 @@ class Employees_model extends CI_Model
 	public function hapus_detail_kontrak($postData, $id)
 	{
 		//update data
-		$this->db->where('uniqueid', $id);
+		$this->db->where('contract_id ', $id);
 		$this->db->update('xin_employee_contract', $postData);
 	}
 

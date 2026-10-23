@@ -81,6 +81,15 @@ class Pkwt291 extends MY_Controller
 		if(is_null($pkwt)){
 			redirect('admin/');
 		}
+
+
+		// KAC
+		if ($pkwt[0]->company=='3') {
+			redirect('admin/pkwt291kac/view/'.$pkwt[0]->uniqueid);
+
+		// TL
+		}
+
 		$employee_id = $pkwt[0]->employee_id;
 		$user = $this->Xin_model->read_user_by_employee_id($employee_id);
 		$bank = $this->Xin_model->read_user_bank($employee_id);
@@ -100,7 +109,7 @@ class Pkwt291 extends MY_Controller
 				$pdf->SetAuthor('HRCakrawala');
 				// $baseurl=base_url();
 
-				$header_namae = 'PT. Siprama Cakrawala';
+				// $header_namae = 'PT. Siprama Cakrawala';
 				$header_string = 'HR Power Services | Facility Services'."\n".'Gedung Graha Krista Aulia, Jalan Andara Raya No. 20, Pangakalan Jati Baru, Kecamatan Cinere, Kota Depok 16514, Telp: (021) 74870859';
 
 				$pdf->SetHeaderData($logo_cover, 35, $header_namae, $header_string);

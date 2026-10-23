@@ -598,6 +598,8 @@
 																		<span id='pesan_bank_verifikasi_modal'></span>
 																	</td>
 																	<td style='width:30%'>
+
+
 																		<span id="button_verify_bank_modal"></span>
 																		<span id="button_unverify_bank_modal"></span>
 																	</td>
@@ -2025,8 +2027,13 @@
 									var res2 = jQuery.parseJSON(response);
 									//BANK
 									if (res['data']['bank_validation'] == "0") {
+
 										//button
+										if ((user_role == "1") || (user_role == "11") || (user_role == "22") || (user_role == "3")) {
 										$('#button_verify_bank_modal').html('<button onclick="save_verifikasi(\'' + res['data']['secid'] + '\',\'bank\',\'' + res['data']['verification_id'] + '\',\'1\')" class="btn btn-success mr-1 my-1" data-style="expand-right">Verifikasi</button>');
+										} else {
+											$('#button_verify_bank_modal').html('');
+										}
 
 										$('#button_unverify_bank_modal').html('');
 
@@ -2054,7 +2061,13 @@
 									//NOMOR REKENING
 									if (res['data']['norek_validation'] == "0") {
 										//button
+
+										//button
+										if ((user_role == "1") || (user_role == "11") || (user_role == "22") || (user_role == "3")) {
 										$('#button_verify_norek_modal').html('<button onclick="save_verifikasi(\'' + res['data']['secid'] + '\',\'norek\',\'' + res['data']['verification_id'] + '\',\'1\')" class="btn btn-success mr-1 my-1" data-style="expand-right">Verifikasi</button>');
+										} else {
+											$('#button_verify_norek_modal').html('');
+										}
 
 										$('#button_unverify_norek_modal').html('');
 
@@ -2081,8 +2094,13 @@
 
 									//PEMILIK REKENING
 									if (res['data']['pemilik_rekening_validation'] == "0") {
+										
 										//button
+										if ((user_role == "1") || (user_role == "11") || (user_role == "22") || (user_role == "3")) {
 										$('#button_verify_pemilik_rek_modal').html('<button onclick="save_verifikasi(\'' + res['data']['secid'] + '\',\'pemilik_rekening\',\'' + res['data']['verification_id'] + '\',\'1\')" class="btn btn-success mr-1 my-1" data-style="expand-right">Verifikasi</button>');
+										} else {
+												$('#button_verify_pemilik_rek_modal').html('');
+										}
 
 										$('#button_unverify_pemilik_rek_modal').html('');
 
@@ -2779,7 +2797,12 @@
 									//file KTP
 									if (res['data']['dokumen_ktp_validation'] == "0") {
 										//button
+
+										if ((user_role == "1") || (user_role == "11") || (user_role == "22") || (user_role == "3")) {
 										$('#button_verify_file_ktp_modal').html('<button onclick="save_verifikasi(\'' + res['data']['secid'] + '\',\'dokumen_ktp\',\'' + res['data']['verification_id'] + '\',\'1\')" class="btn btn-success mr-1 my-1" data-style="expand-right">Verifikasi</button>');
+										} else {
+											$('#button_verify_file_ktp_modal').html('');
+										}
 										// if ((user_role == "1") || (user_role == "11") || (user_role == "22") || (user_role == "3")) {
 										//  $('#button_unverify_file_ktp_modal').html('<button onclick="save_verifikasi(\'' + res['data']['employee_id'] + '\',\'dokumen_ktp\',\'' + res['data']['verification_id'] + '\',\'0\')" class="btn btn-danger mr-1 my-1" data-style="expand-right">Cancel</button>');
 										// } else {
@@ -2811,7 +2834,12 @@
 									//NIK
 									if (res['data']['nik_validation'] == "0") {
 										//button
+
+										if ((user_role == "1") || (user_role == "11") || (user_role == "22") || (user_role == "3")) {
 										$('#button_verify_nik_modal').html('<button onclick="save_verifikasi(\'' + res['data']['secid'] + '\',\'nik\',\'' + res['data']['verification_id'] + '\',\'1\')" class="btn btn-success mr-1 my-1" data-style="expand-right">Verifikasi</button>');
+										} else {
+											$('#button_verify_nik_modal').html('');
+										}
 
 										$('#button_unverify_nik_modal').html('');
 
@@ -2838,7 +2866,11 @@
 									//NAMA
 									if (res['data']['nama_validation'] == "0") {
 										//button
+										if ((user_role == "1") || (user_role == "11") || (user_role == "22") || (user_role == "3")) {
 										$('#button_verify_nama_modal').html('<button onclick="save_verifikasi(\'' + res['data']['secid'] + '\',\'nama\',\'' + res['data']['verification_id'] + '\',\'1\')" class="btn btn-success mr-1 my-1" data-style="expand-right">Verifikasi</button>');
+										} else {
+											$('#button_verify_nama_modal').html('');
+										}
 
 										$('#button_unverify_nama_modal').html('');
 
@@ -2865,7 +2897,12 @@
 									//FILE KK
 									if (res['data']['dokumen_kk_validation'] == "0") {
 										//button
+
+										if ((user_role == "1") || (user_role == "11") || (user_role == "22") || (user_role == "3")) {
 										$('#button_verify_file_kk_modal').html('<button onclick="save_verifikasi(\'' + res['data']['secid'] + '\',\'dokumen_kk\',\'' + res['data']['verification_id'] + '\',\'1\')" class="btn btn-success mr-1 my-1" data-style="expand-right">Verifikasi</button>');
+										} else {
+											$('#button_verify_file_kk_modal').html('');
+										}
 
 										$('#button_unverify_file_kk_modal').html('');
 
@@ -2892,7 +2929,12 @@
 									//KK
 									if (res['data']['kk_validation'] == "0") {
 										//button
+
+										if ((user_role == "1") || (user_role == "11") || (user_role == "22") || (user_role == "3")) {
 										$('#button_verify_kk_modal').html('<button onclick="save_verifikasi(\'' + res['data']['secid'] + '\',\'kk\',\'' + res['data']['verification_id'] + '\',\'1\')" class="btn btn-success mr-1 my-1" data-style="expand-right">Verifikasi</button>');
+										} else {
+											$('#button_verify_kk_modal').html('');
+										}
 
 										$('#button_unverify_kk_modal').html('');
 
@@ -3000,7 +3042,14 @@
 									//FILE CV
 									if (res['data']['cv_validation'] == "0") {
 										//button
+
+										$('#button_verify_file_cv_modal').html('');
+										if ((user_role == "1") || (user_role == "11") || (user_role == "22") || (user_role == "3")) {
+
 										$('#button_verify_file_cv_modal').html('<button onclick="save_verifikasi(\'' + res['data']['secid'] + '\',\'cv\',\'' + res['data']['verification_id'] + '\',\'1\')" class="btn btn-success mr-1 my-1" data-style="expand-right">Verifikasi</button>');
+										} else {
+											$('#button_verify_file_cv_modal').html('');
+										}
 
 										$('#button_unverify_file_cv_modal').html('');
 
@@ -3027,7 +3076,12 @@
 									//FILE SKCK
 									if (res['data']['skck_validation'] == "0") {
 										//button
+
+										if ((user_role == "1") || (user_role == "11") || (user_role == "22") || (user_role == "3")) {
 										$('#button_verify_file_skck_modal').html('<button onclick="save_verifikasi(\'' + res['data']['secid'] + '\',\'skck\',\'' + res['data']['verification_id'] + '\',\'1\')" class="btn btn-success mr-1 my-1" data-style="expand-right">Verifikasi</button>');
+										} else {
+											$('#button_verify_file_skck_modal').html('');
+										}
 
 										$('#button_unverify_file_skck_modal').html('');
 
@@ -3054,7 +3108,12 @@
 									//FILE IJAZAH
 									if (res['data']['ijazah_validation'] == "0") {
 										//button
+
+										if ((user_role == "1") || (user_role == "11") || (user_role == "22") || (user_role == "3")) {
 										$('#button_verify_file_ijazah_modal').html('<button onclick="save_verifikasi(\'' + res['data']['secid'] + '\',\'ijazah\',\'' + res['data']['verification_id'] + '\',\'1\')" class="btn btn-success mr-1 my-1" data-style="expand-right">Verifikasi</button>');
+										} else {
+											$('#button_verify_file_ijazah_modal').html('');
+										}
 
 										$('#button_unverify_file_ijazah_modal').html('');
 

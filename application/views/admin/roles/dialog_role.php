@@ -3106,6 +3106,18 @@ if (isset($_GET['jd']) && isset($_GET['role_id']) && $_GET['data'] == 'role') {
 												else : echo '';
 												endif;
 											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Radius Project",
+									add_info: "",
+									value: "30107",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('30107', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
 								}
 							]
 						},
@@ -3203,6 +3215,18 @@ if (isset($_GET['jd']) && isset($_GET['role_id']) && $_GET['data'] == 'role') {
 									value: "30203",
 									check: "<?php if (isset($_GET['role_id'])) {
 												if (in_array('30203', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Outlet View",
+									add_info: "",
+									value: "30205",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('30205', $role_resources_ids)) : echo 'checked';
 												else : echo '';
 												endif;
 											} ?>"
@@ -3427,6 +3451,300 @@ if (isset($_GET['jd']) && isset($_GET['role_id']) && $_GET['data'] == 'role') {
 									value: "30605",
 									check: "<?php if (isset($_GET['role_id'])) {
 												if (in_array('30605', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								}
+							]
+						},
+						/////////////DYNAMIC FORM////////////////
+						{
+							id: "",
+							class: "role-checkbox-modal custom-control-input",
+							text: "Dynamic Form",
+							check: "<?php if (isset($_GET['role_id'])) {
+										if (in_array('0', $role_resources_ids)) : echo 'checked';
+										else : echo '';
+										endif;
+									} ?>",
+							add_info: "",
+							value: "0",
+							items: [{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Enable",
+									add_info: "",
+									value: "30901",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('30901', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Manage Form",
+									add_info: "",
+									value: "30902",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('30902', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Create Form",
+									add_info: "",
+									value: "30903",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('30903', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "View Answer",
+									add_info: "",
+									value: "30904",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('30904', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								}
+							]
+						},
+						/////////////JAGO OUTLET////////////////
+						{
+							id: "",
+							class: "role-checkbox-modal custom-control-input",
+							text: "JAGO Outlet",
+							check: "<?php if (isset($_GET['role_id'])) {
+										if (in_array('0', $role_resources_ids)) : echo 'checked';
+										else : echo '';
+										endif;
+									} ?>",
+							add_info: "",
+							value: "0",
+							items: [{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Enable",
+									add_info: "",
+									value: "40001",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40001', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Manage Outlet",
+									add_info: "",
+									value: "40002",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40002', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "View Outlet",
+									add_info: "",
+									value: "40003",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40003', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Download Excel Outlet",
+									add_info: "",
+									value: "40004",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40004', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Add Outlet",
+									add_info: "",
+									value: "40005",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40005', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Edit Outlet",
+									add_info: "",
+									value: "40006",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40006', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Delete Outlet",
+									add_info: "",
+									value: "40007",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40007', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Verifikasi Outlet",
+									add_info: "",
+									value: "40008",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40008', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								}
+							]
+						},
+						/////////////JAGO TRANSAKSI////////////////
+						{
+							id: "",
+							class: "role-checkbox-modal custom-control-input",
+							text: "JAGO Transaksi",
+							check: "<?php if (isset($_GET['role_id'])) {
+										if (in_array('0', $role_resources_ids)) : echo 'checked';
+										else : echo '';
+										endif;
+									} ?>",
+							add_info: "",
+							value: "0",
+							items: [{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Enable",
+									add_info: "",
+									value: "40101",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40101', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Manage Transaksi",
+									add_info: "",
+									value: "40102",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40102', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "View Transaksi",
+									add_info: "",
+									value: "40103",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40103', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Download Excel Transaksi",
+									add_info: "",
+									value: "40104",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40104', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Add Transaksi",
+									add_info: "",
+									value: "40105",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40105', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Manage Closing Loyalty",
+									add_info: "",
+									value: "40106",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40106', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "View Closing Loyalty",
+									add_info: "",
+									value: "40107",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40107', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Download Excel Closing Loyalty",
+									add_info: "",
+									value: "40108",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40108', $role_resources_ids)) : echo 'checked';
+												else : echo '';
+												endif;
+											} ?>"
+								},
+								{
+									id: "",
+									class: "role-checkbox-modal custom-control-input",
+									text: "Add Closing Loyalty",
+									add_info: "",
+									value: "40109",
+									check: "<?php if (isset($_GET['role_id'])) {
+												if (in_array('40109', $role_resources_ids)) : echo 'checked';
 												else : echo '';
 												endif;
 											} ?>"

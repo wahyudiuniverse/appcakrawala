@@ -81,6 +81,14 @@ class Pkwt578 extends MY_Controller
 		if(is_null($pkwt)){
 			redirect('admin/');
 		}
+
+		// MD NKA 836
+		if ($pkwt[0]->jabatan=='836') {
+			// ADMIN AREA
+			redirect('admin/pkwt578nka/view/'.$pkwt[0]->uniqueid);
+
+		}
+
 		$employee_id = $pkwt[0]->employee_id;
 		$user = $this->Xin_model->read_user_by_employee_id($employee_id);
 		$bank = $this->Xin_model->read_user_bank($employee_id);
@@ -564,42 +572,31 @@ class Pkwt578 extends MY_Controller
 				<table cellpadding="2" cellspacing="0" border="0" style="text-align: justify;">
 							<tr>
 								<td >4.4</td>
-								<td colspan="20">Jadwal/Jam kerja yang dimaksud poin 4.4 adalah :</td>
+								<td colspan="20">Jadwal/Jam kerja yang dimaksud poin 4.3 adalah :</td>
 								<td colspan="0"></td>
 							</tr>
 
 							<tr>
 								<td ></td>
-								<td colspan="20">5 (lima) Hari Kerja dalam 7 (Tujuh) hari kalender	:</td>
-								<td colspan="0"></td>
-							</tr>
-
-							<tr>
-								<td ></td>
-								<td colspan="0"></td>
-								<td colspan="20"><br>•	Hari Senin - Jumat 	8 Jam Kerja<br>•	Hari libur Sabtu-Minggu</td>
-							</tr>
-
-							<tr>
-								<td ></td>
-								<td colspan="20">6 (enam) Hari Kerja dalam 7 (Tujuh) hari kalender	:-</td>
+								<td colspan="20">6 (enam) Hari Kerja dalam 7 (Tujuh) hari kalender	:</td>
 								<td colspan="0"></td>
 							</tr>
 
 							<tr>
 								<td ></td>
 								<td colspan="0"></td>
-								<td colspan="20"><br>•	Hari Senin – Sabtu 	7 Jam Kerja<br>•	Hari Sabtu 	5 Jam Kerja<br>•	Hari libur Minggu</td>
+								<td colspan="20"><br>•	Hari Senin - Sabtu 8 Jam Kerja (08:00 - 17:00)<br>•	Hari libur Minggu</td>
 							</tr>
 
 							<tr>
 								<td ></td>
-								<td colspan="20">Total jam Kerja dalam 7 (Tujuh) hari kalender (1 minggu) adalah 40 Jam Kerja atau sesuai dengan ketentuan klien/perusahaan.</td>
+								<td colspan="20">Total jam Kerja disesuaikan dengan ketentuan klien/perusahaan.</td>
 								<td colspan="0"></td>
 							</tr>
 
 				</table>
 
+			<br>
 			<br>
 
 

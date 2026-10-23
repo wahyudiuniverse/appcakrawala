@@ -81,6 +81,8 @@ class Pkwt219 extends MY_Controller
 		if(is_null($pkwt)){
 			redirect('admin/');
 		}
+
+
 		$employee_id = $pkwt[0]->employee_id;
 		$user = $this->Xin_model->read_user_by_employee_id($employee_id);
 		$bank = $this->Xin_model->read_user_bank($employee_id);

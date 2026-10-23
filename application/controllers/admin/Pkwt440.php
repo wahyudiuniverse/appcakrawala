@@ -81,6 +81,14 @@ class Pkwt440 extends MY_Controller
 		if(is_null($pkwt)){
 			redirect('admin/');
 		}
+
+		// KAC
+		if ($pkwt[0]->company=='3') {
+			redirect('admin/pkwt440kac/view/'.$pkwt[0]->uniqueid);
+
+		// TL
+		}
+
 		$employee_id = $pkwt[0]->employee_id;
 		$user = $this->Xin_model->read_user_by_employee_id($employee_id);
 		$bank = $this->Xin_model->read_user_bank($employee_id);

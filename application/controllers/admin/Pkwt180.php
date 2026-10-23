@@ -1832,6 +1832,127 @@ class Pkwt180 extends MY_Controller
 				</table>';
 				$pdf->writeHTML($lampiran, true, false, false, false, '');
 			
+
+
+				$tbl_tatib = '
+					<br><br><br><br><br>
+					<br><br><br><br><br>
+					<br><br><br><br>
+
+				<div style="text-align: center; text-justify: inter-word;">
+				<img src="'.base_url().'assets/logo_enesis.png" alt="Trulli" width="80" height="80">
+				<br><br>
+					<b><u>TATA TERTIB, KPI, DAN SOP</u></b>
+				</div>
+				<br><br>
+
+				<table cellpadding="2" cellspacing="0" border="0" style="text-align: justify;">
+							<tr>
+								<td>1.</td>
+								<td colspan="20">Key Performance Indicator (KPI)<br>Target harian pada tingkat ritel (R1, R2, dan R3 seperti Toko, Warung, dan Rombong) sebagai berikut:</td>
+							</tr>
+
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Target call: Meningkat dari 35 menjadi 40 Call/hari</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Target Effective Call (EC): Meningkat dari 25 menjadi 28 EC/hari</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Target Item per Toko (IPT): Tetap di angka 3 IPT.</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Target Joint Visit: Meningkat dari 30 menjadi 35 /hari.</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Target Dropsize wajib mencapai 100% sesuai dengan Juklak yang berlaku.</td>
+							</tr>
+							<br>
+
+
+							<tr>
+								<td>2.</td>
+								<td colspan="20">Standard Operating Procedure (SOP) Operasional Lapangan<br>Wajib mematuhi ketentuan sebagai berikut:</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Sistem "Outlet Langganan" tidak dibenarkan, mengingat frekuensi kunjungan tim Motoris berkisar satu bulan atau lebih, tim Motoris wajib mengarahkan pemilik outlet untuk melakukan kulakan mandiri ke grosir terdekat apabila stok barang habis sebelum jadwal kunjungan berikutnya.</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Seluruh tim Motoris wajib mengisi dan melengkapi formulir survei yang tersedia di dalam aplikasi Hanjaya secara aktual pada setiap kunjungan.</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Pengoveran area poligon yang telah dialokasikan wajib diselesaikan secara tuntas tanpa terkecuali. Penetrasi pasar harus mencakup jalan raya utama, jalan protokol, jalur rural/jalan pedesaan/lokal, hingga jalan lingkungan atau gang sempit</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Target distribusi khusus Gang Sempit Wajib 100% (akses jalan yang hanya dapat dilalui oleh 1-2 sepeda motor)</td>
+							</tr>
+							<br>
+
+							<tr>
+								<td>3.</td>
+								<td colspan="20">Kedisiplinan Kehadiran dan Jam Kerja<br>Aturan kehadiran adalah sebagai berikut:</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Jam Kedatangan: Seluruh personel wajib hadir di kantor/titik kumpul tepat waktu paling lambat pukul 07.30 WIB untuk melakukan briefing sebelum aktivitas lapangan dimulai.</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Tingkat Kehadiran: Standar minimum absensi bulanan ditetapkan sebesar 95%. Kelalaian absensi atau keterlambatan tanpa alasan/keterangan yang sah tidak akan ditoleransi.</td>
+							</tr>
+							<br>
+
+
+							<tr>
+								<td>4.</td>
+								<td colspan="20">Konsekuensi dan Sanksi Pelanggaran<br>Segala bentuk pelanggaran terhadap pencapaian KPI baru, ketidakpatuhan SOP lapangan, serta ketidakdisiplinan jam kerja/absensi akan dikenakan sanksi tegas secara bertahap sesuai peraturan perusahaan yang berlaku:</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Sanksi Tahap I: Teguran lisan dan evaluasi langsung dari atasan langsung.</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Sanksi Tahap II: Surat Peringatan (SP) tertulis.</td>
+							</tr>
+							<tr>
+								<td ></td>
+								<td colspan="0">•</td>
+								<td colspan="20">Sanksi Tahap III: Sanksi administratif lebih lanjut bagi personel yang tidak menunjukkan perubahan.</td>
+							</tr>
+
+				</table>
+				<br><br>
+				<div style="text-align: center; text-justify: inter-word;">
+					<b>MENYETUJUI</b>
+					<br><br><br><br><br><br>
+					(&nbsp;<u>&nbsp;&nbsp;&nbsp;&nbsp;<b>'.$namalengkap.'</b>&nbsp;&nbsp;&nbsp;&nbsp;</u>&nbsp;)
+					<br>NIK: '.$ktp.' 
+				</div>';
+				$pdf->writeHTML($tbl_tatib, true, false, false, false, '');
+				
 				//Close and output PDF document
 				ob_start();
 				$pdf->Output('pkwt_'.$namalengkap.'_'.$nomorsurat.'.pdf', 'I');

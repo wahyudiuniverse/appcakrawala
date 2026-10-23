@@ -438,7 +438,7 @@ class Pkwt561 extends MY_Controller
 								<td colspan="18"><b>PIHAK PERTAMA</b> berhak memutuskan/memberhentikan PKWT <b>PIHAK KEDUA</b> apabila jika pada saat masa Evaluasi Kinerja tidak sesuai dengan komitmen dan kinerja, walaupun PKWT masih berlaku/berjalan.</td>
 							</tr>
 				</table>
-				<br>
+				<br><br>
 
 				<div style="text-align: center; text-justify: inter-word;">
 					<b>PASAL 3<br>GAJI DAN FASILITAS LAINNYA</b>
@@ -455,24 +455,19 @@ class Pkwt561 extends MY_Controller
 
 							<tr>
 								<td ></td>
+								<td colspan="20">Jaminan kesehatan (BPJS Kesehatan) dan ketenagakerjaan (BPJS Tenaga kerja). Penetapan syarat berserta ketentuan yang berlaku mengenai jaminan ini sepenuhnya menjadi hak <b>PIHAK PERTAMA</b> sesuai dengan ketentuan serta aturan yang berlaku pada BPJS.</td>
+								<td colspan="0"></td>
+							</tr>
+
+
+							<br>
+
+							<tr>
+								<td ></td>
 								<td colspan="15">Note : Detail rincian upah terlampir pada Lampiran 1</td>
 								<td colspan="5"></td>
 							</tr>
 
-
-							<br>
-							<tr>
-								<td ></td>
-								<td colspan="20">Jaminan kesehatan (BPJS Kesehatan) dan ketenagakerjaan (BPJS Tenaga kerja), penetapan syarat berserta ketentuan yang berlaku mengenai jaminan perawatan kesehatan ini sepenuhnya menjadi hak <b>PIHAK PERTAMA</b>.</td>
-								<td colspan="0"></td>
-							</tr>
-
-							<br>
-							<tr>
-								<td ></td>
-								<td colspan="20">Note : -Bpjs Kesehatan & Ketenagakerjaan akan didaftarkan setelah karyawan memiliki minimal 10 Hari Kerja, dan akan didaftarkan di bulan berikutnya(Proses Mendaftar). Efektif terdaftar (Muncul Nomor) maksimal di tanggal 10 1 bulan setelah bulan proses pendaftaran, Apabila terjadi sesuatu hal dalam jam operasional pekerjaan baik dalam kesehatan maupun keselamatan di lingkungan kerja akan menjadi beban mandiri yaitu Karyawan Tersebut.</td>
-								<td colspan="0"></td>
-							</tr>
 
 							<br>
 							<tr>
@@ -531,11 +526,8 @@ class Pkwt561 extends MY_Controller
 
 				</table>
 		
-				<br>
-				<br>
-				<br>
-				<br>
-				<br>
+				<br><br><br><br><br>
+				<br><br><br><br>
 
 				<div style="text-align: center; text-justify: inter-word;">
 					<b>PASAL 4<br>TATA TERTIB WAKTU KERJA</b>
@@ -860,7 +852,7 @@ class Pkwt561 extends MY_Controller
 				<br>
 							<tr>
 								<td>C.</td>
-								<td colspan="20">Dalam hal selama jangka waktu <b>PKWT</b> ini ternyata dilarang oleh suatu undang-undang/peraturan baru, maka <b>PKWT</b> ini akan secara otomatis berakhir. Dalam hal ini, <b>PIHAK PERTAMA</b> maupun klient <b>PIHAK PERTAMA</b> tidak berkewajiban membayar kompensasi apapun kepada <b>PIHAK KEDUA</b> kecuali atas gaji sampai dengan hari kerjanya yang berakhir.</td>
+								<td colspan="20">Dalam hal selama jangka waktu PKWT ini ternyata dilarang oleh suatu undang-undang/peraturan baru, maka PKWT ini akan secara otomatis berakhir. Dalam hal ini, PIHAK PERTAMA maupun klient PIHAK PERTAMA tidak berkewajiban membayar sisa kompensasi apapun kepada PIHAK KEDUA kecuali atas gaji dan lainnya yang telah diperjanjikan sebelumnya sampai dengan hari kerjanya yang berakhir.</td>
 							</tr>
 				</table>
 				<br>
@@ -885,7 +877,7 @@ class Pkwt561 extends MY_Controller
 
 				<table cellpadding="2" cellspacing="0" border="0" style="text-align: justify; text-justify: inter-word;">
 							<tr>
-								<td>Sejak bergabung karyawan wajib mengikuti koperasi PT. Siprama Cakrawala yang akan dipotongkan melalui gaji setiap bulannya, dengan perhitungan sebagai berikut :</td>
+								<td>Sejak bergabung menjadi karyawan kontrak maka dapat menjadi anggota koperasi One Corp dibawah naungan PT. Siprama Cakrawala yang setiap bulannya menyetorkan simpanan keanggotaan berdasarkan kesepakatan dimana simpanan tersebut akan dipotongkan melalui gaji setiap bulannya, dengan perhitungan sebagai berikut :</td>
 							</tr>
 				</table>
 				<br>
@@ -1031,7 +1023,7 @@ class Pkwt561 extends MY_Controller
 				
 							<tr>
 								<td>c.</td>
-								<td colspan="20">Lamanya tenggang/tenor pinjaman maksimal mengikuti batas kontrak karyawan terhadap perusahaan dengan 	tetap mempertimbangan kontrak kerjasama Perusahaan  dengan Client/Customer.</td>
+								<td colspan="20">Lamanya tenggang/tenor pinjaman maksimal mengikuti batas kontrak karyawan terhadap perusahaan dengan tetap mempertimbangan kontrak kerjasama Perusahaan dengan Client/Customer</td>
 							</tr>
 				</table>
 
@@ -1040,7 +1032,7 @@ class Pkwt561 extends MY_Controller
 
 				<table cellpadding="2" cellspacing="0" border="0" style="text-align: justify; text-justify: inter-word;">
 							<tr>
-								<td>Karyawan yang dapat mengajukan pinjaman hanyalah karyawan yang sudah menjadi anggota Koperasi dengan mengisi formulir pengajuan pinjaman dan harus atas persetujuan atasan dan Department  HR dengan memperhatikan ketentuan sebagai berikut :</td>
+								<td>Karyawan yang dapat mengajukan pinjaman hanyalah karyawan yang sudah menjadi anggota Koperasi dengan mengisi formulir pengajuan pinjaman dan harus atas persetujuan atasan dan Department HR dengan memperhatikan ketentuan sebagai berikut :</td>
 							</tr>			
 				</table>
 
@@ -1086,7 +1078,7 @@ class Pkwt561 extends MY_Controller
 							</tr>
 
 							<tr>
-								<td>Pengembalian simpanan anggota dapat setelah anggota tidak lagi menjadi anggota Koperasi. Dananya diberikan setelah 1 bulan periode penggajian terhitung sejak anggota tidak menjadi anggota Koperasi.</td>
+								<td>Pengembalian simpanan anggota dapat dikembalikan setelah karyawan tidak lagi menjadi anggota Koperasi, secepatnya setelah 1 bulan periode penggajian terhitung sejak tidak menjadi anggota Koperasi dengan melengkapi dokumen yang dibutuhkan sebagai dasar pengembalian simpanan.</td>
 							</tr>
 
 							<tr>
@@ -1365,12 +1357,12 @@ class Pkwt561 extends MY_Controller
 							<tr>
 								<td ></td>
 								<td colspan="0">b.</td>
-								<td colspan="20">Selama saya menjadi Karyawan Kontrak maka akan ada Evaluasi kinerja setiap bulan dan atau <b>per 3 Bulan</b>. </td>
+								<td colspan="20">Selama saya menjadi Karyawan Kontrak maka akan ada evaluasi kinerja setiap bulan atau secara periodikal mengacu kepada KPI dan atau jobdesc yang menjadi acuan kerja saya</td>
 							</tr>
 							<tr>
 								<td ></td>
 								<td colspan="0">c.</td>
-								<td colspan="20">Selama saya menjadi Karyawan Kontrak, Perusahaan dapat memutuskan hubungan kerja tanpa syarat dan kompensasi dalam bentuk apapun dan memberitahukan hal tersebut kepada Karyawan Kontrak minimal 14 hari kerja sebelum tanggal pelaksanaan Pemutusan Hubungan Kerja.</td>
+								<td colspan="20">Mengacu ke perjanjian bersama nomor 9 pada surat ini, maka selama saya menjadi Karyawan Kontrak, Perusahaan dapat memutuskan hubungan kerja tanpa syarat dan kompensasi dalam bentuk apapun dan memberitahukan hal tersebut kepada Karyawan Kontrak minimal 14 hari kerja sebelum tanggal pelaksanaan Pemutusan Hubungan Kerja.</td>
 							</tr>
 							<tr>
 								<td ></td>
