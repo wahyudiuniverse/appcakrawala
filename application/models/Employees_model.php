@@ -5796,6 +5796,9 @@ class Employees_model extends CI_Model
 
 				$open_pengajuan = '<button onclick="open_pengajuan(' . $record->employee_id . ')" class="btn btn-sm btn-outline-primary ladda-button ml-0" data-style="expand-right">AJUKAN PAKLARING</button>';
 
+
+				$open_pengajuan2 = '<button onclick="open_pengajuan(' . $record->employee_id . ')" class="btn btn-sm btn-outline-primary ladda-button ml-0" data-style="expand-right">SUDAH TERBIT - AJUKAN LAGI</button>';
+
 				$status_pengajuan = '<h8><span style="color:#01b9a8;font-weight:bold;">SUDAH DIAJUKAN</span></h8>';
 
 
@@ -5818,8 +5821,10 @@ class Employees_model extends CI_Model
 					$action 		= $open_profile;
 				} else if ($record->status_resign == "2") {
 					$text_resign 	= " - [RESIGN]";
-					if ($get_skk_status == "Review HRD" || $get_skk_status == "SK Sudah Terbit") {
+					if ($get_skk_status == "Review HRD") {
 						$action 		= $status_pengajuan;
+					} else if ($get_skk_status == "SK Sudah Terbit") {
+						$action 		= $open_pengajuan2;
 					} else {
 						$action 		= $open_pengajuan;
 					}
@@ -5837,8 +5842,10 @@ class Employees_model extends CI_Model
 					$text_resign 	= " - [END CONTRACT]";
 					$action 		= $open_pengajuan;
 
-					if ($get_skk_status == "Review HRD" || $get_skk_status == "SK Sudah Terbit") {
+					if ($get_skk_status == "Review HRD") {
 						$action 		= $status_pengajuan;
+					}  else if ($get_skk_status == "SK Sudah Terbit") {
+						$action 		= $open_pengajuan2;
 					} else {
 						$action 		= $open_pengajuan;
 					}

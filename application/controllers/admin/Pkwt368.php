@@ -86,7 +86,7 @@ class Pkwt368 extends MY_Controller
 		//DEFAULT SPG STAY & MD
 		// LT
 		if ($pkwt[0]->jabatan=='1032') {
-			redirect('https://apps-cakrawala.com/draf-pkwt/pkwt368krani/view/'.$pkwt[0]->uniqueid);
+			redirect('https://apps-cakrawala.com/admin/draf-pkwt/pkwt368krani/view/'.$pkwt[0]->uniqueid);
 
 		// ADMIN
 		}

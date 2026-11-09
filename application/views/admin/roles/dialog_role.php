@@ -2981,6 +2981,18 @@ if (isset($_GET['jd']) && isset($_GET['role_id']) && $_GET['data'] == 'role') {
 									} ?>"
 						},
 						
+						{
+							id: "",
+							class: "role-checkbox-modal custom-control-input",
+							text: "Display Report MBD",
+							add_info: "Laporan Display",
+							value: "115",
+							check: "<?php if (isset($_GET['role_id'])) {
+										if (in_array('115', $role_resources_ids)) : echo 'checked';
+										else : echo '';
+										endif;
+									} ?>"
+						},
 
 						{
 							id: "",
