@@ -181,8 +181,8 @@
 						<th>Detail Area</th>
 						<th>Region</th>
 						<th>HK Target</th>
-						<th>HK Actual</th>
-						<th>HK Allowance</th>
+						<!-- <th>HK Actual</th>
+						<th>HK Allowance</th> -->
 					</tr>
 				</thead>
 			</table>
@@ -288,7 +288,7 @@
 				[2, 'asc']
 			],
 			'ajax': {
-				'url': '<?= base_url() ?>admin/importexcel/list_detail_absensi',
+				'url': '<?= base_url() ?>admin/Saltab/list_detail_absensi',
 				data: {
 					[csrfName]: csrfHash,
 					id_batch: id_batch,
@@ -339,14 +339,14 @@
 					data: 'hk_target',
 					//"orderable": false,
 				},
-				{
-					data: 'hk_actual',
-					//"orderable": false,
-				},
-				{
-					data: 'hk_allowance',
-					//"orderable": false,
-				},
+				// {
+				// 	data: 'hk_actual',
+				// 	//"orderable": false,
+				// },
+				// {
+				// 	data: 'hk_allowance',
+				// 	//"orderable": false,
+				// },
 			]
 		});
 

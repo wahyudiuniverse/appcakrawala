@@ -1063,8 +1063,8 @@ if ($user_info[0]->profile_picture != '' && $user_info[0]->profile_picture != 'n
 				<?php
 				if (in_array('516', $role_resources_ids)) {
 				?>
-					<li class="sidenav-item <?php if (!empty($arr_mod['import_absensi_active'])) echo $arr_mod['konfig_download_esaltab_active']; ?>">
-						<a class="sidenav-link" href="<?php echo site_url('admin/importexcel/import_absensi'); ?>"> Import Data Absensi
+					<li class="sidenav-item <?php if (!empty($arr_mod['import_absensi_active'])) echo $arr_mod['import_absensi_active']; ?>">
+						<a class="sidenav-link" href="<?php echo site_url('admin/Saltab/import_absensi'); ?>"> Import Data Absensi
 						</a>
 					</li>
 				<?php
@@ -1140,7 +1140,7 @@ if ($user_info[0]->profile_picture != '' && $user_info[0]->profile_picture != 'n
 		|| in_array('1301', $role_resources_ids)
 	) {
 	?>
-		<li class="<?php if (!empty($arr_mod['saltab_open'])) echo $arr_mod['saltab_open']; ?> sidenav-item">
+		<li class="<?php if (!empty($arr_mod['bupot_open'])) echo $arr_mod['bupot_open']; ?> sidenav-item">
 			<a href="#" class="sidenav-link sidenav-toggle">
 				<i class="sidenav-icon ion ion-logo-buffer"></i>
 				<div>BUPOT</div>
