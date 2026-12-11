@@ -145,6 +145,269 @@ class Project_model extends CI_Model
 		return $response;
 	}
 
+
+	function list_sub_project($postData = null)
+	{
+		$role_resources_array = $this->Auth_model->check_app_role();
+		// $database_traxes = $this->load->database('database_traxes', TRUE);
+		// $akses_project = $this->User_model->get_data_akses_project($this->session->userdata('id'));
+		// $array_akses_project = explode(",", $akses_project);
+
+		$response = array();
+
+		## Read value
+		$draw = $postData['draw'];
+		$start = $postData['start'];
+		$rowperpage = $postData['length']; // Rows display per page
+		$columnIndex = $postData['order'][0]['column']; // Column index
+		$columnName = $postData['columns'][$columnIndex]['data']; // Column name
+		$columnSortOrder = $postData['order'][0]['dir']; // asc or desc
+		$searchValue = $postData['search']['value']; // Search value
+
+		//variabel filter (diambil dari post ajax di view)
+		$project 		= $postData['project'];
+		$sub_project 	= $postData['sub_project'];
+		$reg_tkhl 		= $postData['reg_tkhl'];
+
+		## Search 
+		$searchQuery = "";
+		if ($searchValue != '') {
+			// if (strlen($searchValue) >= 3) {
+			$searchQuery = " (
+			customer_name like '%" . $searchValue .  "%'
+			or project_name like '%" . $searchValue . "%'
+			) ";
+			// }
+		}
+
+		## Filter
+		// $filterProject = "";
+		// if (($project_id != null) && ($project_id != "") && ($project_id != '0')) {
+		// 	$filterProject = "project_id = '" . $project_id . "'";
+		// } else {
+		// 	$filterProject = "";
+		// }
+
+
+		## Kondisi Default 
+		$kondisiDefaultQuery = " id_project != '1'";
+		// $kondisiDefaultQuery = "(
+		// 	karyawan_id = " . $emp_id . "
+		// AND	pkwt_id = " . $contract_id . "
+		// )";
+		// if (in_array("-1", $array_akses_project)) {
+		// 	$kondisiDefaultQuery = "((xin_customer.secid != '' AND xin_customer.secid is not null))";
+		// } else {
+		// 	$kondisiDefaultQuery = "((xin_customer.secid != '' AND xin_customer.secid is not null) AND (project_id in (" . $akses_project . ")))";
+		// }
+
+
+		## Total number of records without filtering
+		$database_traxes->select('count(*) as allcount');
+		if ($kondisiDefaultQuery != '') {
+			$this->db->where($kondisiDefaultQuery);
+		}
+		// if ($filterProject != '') {
+		// 	$database_traxes->where($filterProject);
+		// }
+		// if ($filterRegion != '') {
+		// 	$database_traxes->where($filterRegion);
+		// }
+		// if ($filterKota != '') {
+		// 	$database_traxes->where($filterKota);
+		// }
+		// if ($filterDistributor != '') {
+		// 	$database_traxes->where($filterDistributor);
+		// }
+		// if ($filterKategori != '') {
+		// 	$database_traxes->where($filterKategori);
+		// }
+		// if ($filterSektor != '') {
+		// 	$database_traxes->where($filterSektor);
+		// }
+		// if ($filterStatus != '') {
+		// 	$database_traxes->where($filterStatus);
+		// }
+		// if ($filterVerifikasi != '') {
+		// 	$database_traxes->where($filterVerifikasi);
+		// }
+		$records = $this->db->get('xin_projects_sub')->result();
+		$totalRecords = $records[0]->allcount;
+
+		## Total number of record with filtering
+		$database_traxes->select('count(*) as allcount');
+		if ($kondisiDefaultQuery != '') {
+			$this->db->where($kondisiDefaultQuery);
+		}
+		if ($searchQuery != '') {
+			$this->db->where($searchQuery);
+		}
+		// if ($filterProject != '') {
+		// 	$database_traxes->where($filterProject);
+		// }
+		// if ($filterRegion != '') {
+		// 	$database_traxes->where($filterRegion);
+		// }
+		// if ($filterKota != '') {
+		// 	$database_traxes->where($filterKota);
+		// }
+		// if ($filterDistributor != '') {
+		// 	$database_traxes->where($filterDistributor);
+		// }
+		// if ($filterKategori != '') {
+		// 	$database_traxes->where($filterKategori);
+		// }
+		// if ($filterSektor != '') {
+		// 	$database_traxes->where($filterSektor);
+		// }
+		// if ($filterStatus != '') {
+		// 	$database_traxes->where($filterStatus);
+		// }
+		// if ($filterVerifikasi != '') {
+		// 	$database_traxes->where($filterVerifikasi);
+		// }
+		$records = $this->db->get('xin_projects_sub')->result();
+		$totalRecordwithFilter = $records[0]->allcount;
+
+		## Fetch records
+		$this->db->select('xin_projects_sub.*');
+		$this->db->select('xin_projects.title as nama_project');
+		// $this->db->select('mt_customer_category.category_name');
+		if ($kondisiDefaultQuery != '') {
+			$this->db->where($kondisiDefaultQuery);
+		}
+		if ($searchQuery != '') {
+			$this->db->where($searchQuery);
+		}
+		// if ($filterProject != '') {
+		// 	$database_traxes->where($filterProject);
+		// }
+		// if ($filterRegion != '') {
+		// 	$database_traxes->where($filterRegion);
+		// }
+		// if ($filterKota != '') {
+		// 	$database_traxes->where($filterKota);
+		// }
+		// if ($filterDistributor != '') {
+		// 	$database_traxes->where($filterDistributor);
+		// }
+		// if ($filterKategori != '') {
+		// 	$database_traxes->where($filterKategori);
+		// }
+		// if ($filterSektor != '') {
+		// 	$database_traxes->where($filterSektor);
+		// }
+		// if ($filterStatus != '') {
+		// 	$database_traxes->where($filterStatus);
+		// }
+		// if ($filterVerifikasi != '') {
+		// 	$database_traxes->where($filterVerifikasi);
+		// }
+		$this->db->join('xin_projects', 'xin_projects.project_id = xin_projects_sub.id_project', 'left');
+		// $database_traxes->join('customer_verification_summary', 'xin_customer.secid = customer_verification_summary.customer_secid', 'left');
+		$this->db->order_by($columnName, $columnSortOrder);
+		$this->db->limit($rowperpage, $start);
+		$records = $this->db->get('xin_projects_sub')->result();
+
+		#Debugging variable
+		$tes_query = $this->db->last_query();
+		// $totalRecords = $tes_query;
+		//print_r($tes_query);
+
+		$data = array();
+
+		foreach ($records as $record) {
+			// $status = "<small style='color: green; font-size: 11px;'><strong>[AKTIF]</strong></small>";
+			// if ($record->is_active == "1") {
+			// 	$status = "<small style='color: green; font-size: 11px;'><strong>[AKTIF]</strong></small>";
+			// } else if ($record->is_active == "0") {
+			// 	$status = "<small style='color: red; font-size: 11px;'><strong>[NON AKTIF]</strong></small>";
+			// } else {
+			// 	$status = "<small style='color: red; font-size: 11px;'><strong>[UNDEFINED]</strong></small>";
+			// }
+
+			//alamat toko
+			// $alamat_toko = "<iframe width='300' height='150' frameborder='0' scrolling='no' marginheight='0' marginwidth='0' src='https://maps.google.com/maps?q=" . $record->latitude . "," . $record->longitude . "&output=embed' allowfullscreen></iframe>";
+			// $alamat_toko = $alamat_toko . "<p>" . strtoupper($record->address) . "</p>";
+
+			//kategori
+			// $kategori = "";
+			// if ($record->category == "0") {
+			// 	$kategori = "UNCATEGORIZED";
+			// } else if ($record->category == "1") {
+			// 	$kategori = "SUPER MARKET (SM)";
+			// } else if ($record->category == "2") {
+			// 	$kategori = "HYPER MARKET (HM)";
+			// } else if ($record->category == "3") {
+			// 	$kategori = "MINI MARKET (MM)";
+			// } else if ($record->category == "4") {
+			// 	$kategori = "DISTRIBUTOR (DIST)";
+			// } else if ($record->category == "5") {
+			// 	$kategori = "GROSIR (GI)";
+			// } else if ($record->category == "6") {
+			// 	$kategori = "WHOLESALER (WHS)";
+			// } else if ($record->category == "7") {
+			// 	$kategori = "RETAIL (R1)";
+			// }
+
+			// //sektor
+			// $sektor = "";
+			// if ($record->sektor == "0") {
+			// 	$sektor = "UNSEGMENTED";
+			// } else if ($record->sektor == "1") {
+			// 	$sektor = "MODERN TRADE";
+			// } else if ($record->sektor == "2") {
+			// 	$sektor = "GENERAL TRADE";
+			// } else if ($record->sektor == "3") {
+			// 	$sektor = "TRADITIONAL TRADE";
+			// }
+
+			// if (($record->project_name == "") || ($record->project_name == null) || ($record->project_name == "0")) {
+			// 	$project_name = $this->get_project_name($record->project_id);
+			// } else {
+			// 	$project_name = $record->project_name;
+			// }
+
+			// //status verifikasi
+			// if ($record->verify == 1) {
+			// 	$status_verify = '</br><button onclick="verifikasi_outlet(' . $record->customer_secid . ')" class="btn btn-sm btn-outline-success ladda-button mt-1" data-style="expand-right">Verified</button>';
+			// } else {
+			// 	$status_verify = '</br><button onclick="verifikasi_outlet(' . $record->customer_secid . ')" class="btn btn-sm btn-outline-danger ladda-button mt-1" data-style="expand-right">Unverified</button>';
+			// }
+
+			// if (in_array("30205", $role_resources_array)) {
+			// 	$button_view = ' <button onclick="view_outlet(\'' . $record->customer_id . '\')" class="btn btn-sm btn-outline-success mt-1">View</button>';
+			// } else {
+			// 	$button_view = '';
+			// }
+			$button_edit = '</br><button onclick="edit_outlet(' . $record->secid . ')" class="btn btn-sm btn-outline-primary mt-1">Edit</button>';
+			$button_delete = '<button onclick="delete_outlet(' . $record->secid . ')" class="btn btn-sm btn-outline-danger mt-1">Delete</button>';
+			// $button_reset_device = '</br><button onclick="reset_device(' . $record->user_id . ')" class="btn btn-sm btn-outline-success mt-1">Reset Device</button>';
+
+			$data[] = array(
+				"action" => $button_edit,
+				"secid" => $record->secid,
+				"sub_project_name" => strtoupper($record->sub_project_name),
+				"doc_id" => $record->doc_id,
+				"sub_active" => strtoupper($record->sub_active),
+				"title" => strtoupper($record->title),
+			);
+		}
+
+
+		## Response
+		$response = array(
+			"draw" => intval($draw),
+			"iTotalRecords" => $totalRecords,
+			"iTotalDisplayRecords" => $totalRecordwithFilter,
+			"aaData" => $data
+		);
+		//print_r($this->db->last_query());
+		//die;
+
+		return $response;
+	}
+
 	//ambil data employee berdasarkan NIK dari table employee
 	public function get_document_id($postData)
 	{

@@ -1765,10 +1765,6 @@ class Pkwt179 extends MY_Controller
 				</tr>
 				<tr>
 					<td>Jamsostek / BPJS Ketenagakerjaan</td>
-					<td colspan="5">Admin</td>
-				</tr>
-				<tr>
-					<td>Jabatan</td>
 					<td colspan="5">
 
 

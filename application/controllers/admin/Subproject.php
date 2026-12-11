@@ -51,23 +51,25 @@ class Subproject extends MY_Controller
 			redirect('admin/');
 		}
 
-		$data['title'] = $this->lang->line('xin_pkwt_sub_project').' | '.$this->Xin_model->site_title();
-		$data['breadcrumbs'] = $this->lang->line('xin_pkwt_sub_project');
+			$role_resources_ids = $this->Xin_model->user_role_resource();
+			$data['title'] = 'ENTITAS - SUBPROJECT LIST';
+			$data['breadcrumbs'] = 'ENTITAS LIST';
+			$data['path_url'] = 'emp_view';
 
-		$data['all_subproject'] = $this->Subproject_model->get_all_subproject();
+			$data['all_subproject'] = $this->Subproject_model->get_all_subproject();
+			$data['all_project'] = $this->Xin_model->get_projects();
 		// $data['all_usermobile_type'] = $this->Xin_model->get_usermobile_type();
-		$data['all_project'] = $this->Xin_model->get_projects();
 		// $data['all_area'] = $this->Xin_model->get_area();
 		// $data['all_posisi'] = $this->Xin_model->get_designations();
 		// $data['get_all_companies'] = $this->Xin_model->get_companies();
-		$data['path_url'] = 'sub_project';
-		$session = $this->session->userdata('username');
-		$role_resources_ids = $this->Xin_model->user_role_resource();
+		// $data['path_url'] = 'sub_project';
+			$session = $this->session->userdata('username');
 				
 		if(in_array('130',$role_resources_ids)) {
 			if(!empty($session)){ 
 			$data['subview'] = $this->load->view("admin/project/subproject_list", $data, TRUE);
 			$this->load->view('admin/layout/layout_main', $data); //page load
+
 			} else {
 				redirect('admin/');
 			}
@@ -77,84 +79,98 @@ class Subproject extends MY_Controller
 	}
 
 
-	public function sub_projects_list() {
 
-		$data['title'] = $this->Xin_model->site_title();
-		$session = $this->session->userdata('username');
-		if(!empty($session)){ 
-			$this->load->view("admin/project/subproject_list", $data);
-		} else {
-			redirect('admin/');
-		}
-		// Datatables Variables
-		$draw = intval($this->input->get("draw"));
-		$start = intval($this->input->get("start"));
-		$length = intval($this->input->get("length"));
+	//get list data outlet
+	public function sub_projects_list()
+	{
+
+		// POST data
+		$postData = $this->input->post();
+
+		// Get data
+		$data = $this->Project_model->list_sub_project($postData);
+
+		echo json_encode($data);
+	}
+
+	// public function sub_projects_list() {
+
+	// 	$data['title'] = $this->Xin_model->site_title();
+	// 	$session = $this->session->userdata('username');
+	// 	if(!empty($session)){ 
+	// 		$this->load->view("admin/project/subproject_list", $data);
+	// 	} else {
+	// 		redirect('admin/');
+	// 	}
+	// 	// Datatables Variables
+	// 	$draw = intval($this->input->get("draw"));
+	// 	$start = intval($this->input->get("start"));
+	// 	$length = intval($this->input->get("length"));
 		
-		$role_resources_ids = $this->Xin_model->user_role_resource();
-		$user_info = $this->Xin_model->read_user_info($session['user_id']);
+	// 	$role_resources_ids = $this->Xin_model->user_role_resource();
+	// 	$user_info = $this->Xin_model->read_user_info($session['user_id']);
 
-		// $usermobile = $this->Usersmobile_model->get_users_mobile();
-		$subproject = $this->Subproject_model->get_subproject();
+	// 	// $usermobile = $this->Usersmobile_model->get_users_mobile();
+	// 	$subproject = $this->Subproject_model->get_subproject();
 
-		$data = array();
+	// 	$data = array();
 
-    foreach($subproject->result() as $r) {
+  //   foreach($subproject->result() as $r) {
 
-    	$sid = $r->secid;
-    	$subproject_name = $r->sub_project_name;
-    	$project_name = $r->id_project;
-			$status_active = $r->sub_active;
+  //   	$sid = $r->secid;
+  //   	$subproject_name = $r->sub_project_name;
+  //   	$project_name = $r->id_project;
+	// 		$status_active = $r->sub_active;
 
-				$projects = $this->Project_model->read_single_project($r->id_project);
-				if(!is_null($projects)){
-					$nama_project = $projects[0]->title;
-				} else {
-					$nama_project = '--';
-				}
+	// 			$projects = $this->Project_model->read_single_project($r->id_project);
+	// 			if(!is_null($projects)){
+	// 				$nama_project = $projects[0]->title;
+	// 			} else {
+	// 				$nama_project = '--';
+	// 			}
 
-				if($r->doc_id==1){
-    		$doc_id = 'PKWT';
-    	} else if ($r->doc_id==2){
-    		$doc_id = 'TKHL';
-    	} else {
-    		$doc_id = '-';
-    	}
+	// 			if($r->doc_id==1){
+  //   		$doc_id = 'PKWT';
+  //   	} else if ($r->doc_id==2){
+  //   		$doc_id = 'TKHL';
+  //   	} else {
+  //   		$doc_id = '-';
+  //   	}
 			
-			if(in_array('134',$role_resources_ids)) { //edit
-				$edit = '<span data-toggle="tooltip" data-placement="top" data-state="primary" title="'.$this->lang->line('xin_edit').'"><button type="button" class="btn icon-btn btn-sm btn-outline-secondary waves-effect waves-light"  data-toggle="modal" data-target="#edit-modal-data"  data-subproject_id="'. $r->secid . '"><span class="fas fa-pencil-alt"></span></button></span>';
-			} else {
-				$edit = '';
-			}
-			if(in_array('135',$role_resources_ids)) { // delete
-				$delete = '<span data-toggle="tooltip" data-placement="top" data-state="danger" title="'.$this->lang->line('xin_delete').'"><button type="button" class="btn icon-btn btn-sm btn-outline-danger waves-effect waves-light delete" data-toggle="modal" data-target=".delete-modal" data-record-id="'. $r->secid . '"><span class="fas fa-trash-restore"></span></button></span>';
-			} else {
-				$delete = '';
-			}
-			// $ititle = $r->department_name.'<br><small class="text-muted"><i>'.$this->lang->line('xin_department_head').': '.$dep_head.'<i></i></i></small>';
-			$combhr = $edit.$delete;
+	// 		if(in_array('134',$role_resources_ids)) { //edit
+	// 			$edit = '<button onclick="edit_sub_project(' . $record->customer_secid . ')" class="btn btn-sm btn-outline-primary mt-1">Edit</button>';
+	// 		} else {
+	// 			$edit = '';
+	// 		}
+	// 		if(in_array('135',$role_resources_ids)) { // delete
+	// 			$delete = '<span data-toggle="tooltip" data-placement="top" data-state="danger" title="'.$this->lang->line('xin_delete').'"><button type="button" class="btn icon-btn btn-sm btn-outline-danger waves-effect waves-light delete" data-toggle="modal" data-target=".delete-modal" data-record-id="'. $r->secid . '"><span class="fas fa-trash-restore"></span></button></span>';
+	// 		} else {
+	// 			$delete = '';
+	// 		}
+	// 		// $ititle = $r->department_name.'<br><small class="text-muted"><i>'.$this->lang->line('xin_department_head').': '.$dep_head.'<i></i></i></small>';
+	// 		$combhr = $edit.$delete;
 			  
 
-		   $data[] = array(
-				$combhr,
-				$sid,
-				$subproject_name,
-				$doc_id,
-				$status_active,
-				$nama_project,
-		   );
+	// 	   $data[] = array(
+	// 			$combhr,
+	// 			$sid,
+	// 			$subproject_name,
+	// 			$doc_id,
+	// 			$status_active,
+	// 			$nama_project,
+	// 	   );
 
-          }
+  //         }
 
-          $output = array(
-               "draw" => $draw,
-                 "recordsTotal" => $subproject->num_rows(),
-                 "recordsFiltered" => $subproject->num_rows(),
-                 "data" => $data
-            );
-          echo json_encode($output);
-          exit();
-    }
+  //         $output = array(
+  //              "draw" => $draw,
+  //                "recordsTotal" => $subproject->num_rows(),
+  //                "recordsFiltered" => $subproject->num_rows(),
+  //                "data" => $data
+  //           );
+  //         echo json_encode($output);
+  //         exit();
+  //   }
 	
 
 	// Validate and add info in database

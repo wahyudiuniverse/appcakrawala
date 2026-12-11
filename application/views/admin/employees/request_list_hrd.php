@@ -369,7 +369,7 @@
 																			<option value="2">2 (Bulan)</option>
 																			<option value="3">3 (Bulan)</option>
 																			<option value="4">4 (Bulan)</option>
-																			<option value="5">4 (Bulan)</option>
+																			<option value="5">5 (Bulan)</option>
 																			<option value="6">6 (Bulan)</option>
 																			<option value="7">7 (Bulan)</option>
 																			<option value="8">8 (Bulan)</option>
@@ -585,7 +585,7 @@
 																	<td style='width:20%'><strong>Bank <span class="icon-verify-bank"></span></strong></td>
 																	<td style='width:50%'>
 																		<input hidden type="text" id="bank_modal_sebelum">
-																		<select name="bank_modal" id="bank_modal" class="form-control" data-plugin="select_modal_verifikasi" data-placeholder="<?php echo $this->lang->line('xin_bank_choose_name'); ?>">
+																		<select name="bank_modal" id="bank_modal" class="form-control xin_selection" data-placeholder="<?php echo $this->lang->line('xin_bank_choose_name'); ?>">
 																			<option value="">Pilih Bank</option>
 																			<?php
 																			foreach ($list_bank as $bank) {
@@ -1448,6 +1448,10 @@
 				$('.xin_selection').select2({
 					width: "100%",
 					dropdownParent: $("#container_modal_emprequest")
+				});
+
+				$('.dropdown-dengan-search').select2({
+					width: '100%'
 				});
 
 			});

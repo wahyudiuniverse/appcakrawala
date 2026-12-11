@@ -484,7 +484,7 @@ class Pkwt573 extends MY_Controller
 								<td colspan="20">
 								<table cellpadding="2" cellspacing="0" border="0">
 									<tr>
-										<td colspan="2">Tunjangan Makan</td>
+										<td colspan="2">Tunjangan Transport</td>
 										<td colspan="10"> : <b>'.$allowance_transport.'</b> Per Bulan</td>
 									</tr>
 
@@ -493,6 +493,22 @@ class Pkwt573 extends MY_Controller
 
 						}
 
+						if($allowance_park!="Rp 0"){	
+						$tbl_2 .= '
+							<tr>
+								<td colspan="0"></td>
+								<td colspan="1">•</td>
+								<td colspan="20">
+								<table cellpadding="2" cellspacing="0" border="0">
+									<tr>
+										<td colspan="2">Tunjangan Parkir</td>
+										<td colspan="10"> : <b>'.$allowance_park.'</b> Per Bulan</td>
+									</tr>
+
+								</table></td>
+							</tr>';
+
+						}
 
 						$tbl_2 .= '
 

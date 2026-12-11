@@ -2074,7 +2074,7 @@ if ($profile_picture != '' && $profile_picture != 'no file') {
 																</tr>
 																<tr>
 																	<th scope="row" style="width: 30%">Nomor BUPOT</th>
-																	<td><?php echo $bupot['no_bukti_potong']; ?></td>
+																	<td><?php echo $bupot['no_bukti_potong'];?></td>
 																</tr>
 															</tbody>
 														</table>

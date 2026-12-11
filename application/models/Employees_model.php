@@ -5992,13 +5992,13 @@ class Employees_model extends CI_Model
 				}
 			}
 
-			## Filter
-			// $filterProject = "";
-			// if (($project != null) && ($project != "") && ($project != '0')) {
-			// 	$filterProject = "xin_employees.project_id = '" . $project . "'";
-			// } else {
-			// 	$filterProject = "";
-			// }
+			# Filter
+			$filterProject = "";
+			if (($project != null) && ($project != "") && ($project != '0')) {
+				$filterProject = "xin_employees.project_id = '" . $project . "'";
+			} else {
+				$filterProject = "";
+			}
 
 
 			$filterPeriode = "";
@@ -6016,9 +6016,9 @@ class Employees_model extends CI_Model
 
 			## Total number of records without filtering
 			$this->db->select('count(*) as allcount');
-			// if ($filterProject != '') {
-			// 	$this->db->where($filterProject);
-			// }
+			if ($filterProject != '') {
+				$this->db->where($filterProject);
+			}
 			// if ($filterSubProject != '') {
 			// 	$this->db->where($filterSubProject);
 			// }
@@ -6037,9 +6037,9 @@ class Employees_model extends CI_Model
 			if ($searchQuery != '') {
 				$this->db->where($searchQuery);
 			}
-			// if ($filterProject != '') {
-			// 	$this->db->where($filterProject);
-			// }
+			if ($filterProject != '') {
+				$this->db->where($filterProject);
+			}
 			// if ($filterSubProject != '') {
 			// 	$this->db->where($filterSubProject);
 			// }
@@ -6074,9 +6074,9 @@ class Employees_model extends CI_Model
 			if ($searchQuery != '') {
 				$this->db->where($searchQuery);
 			}
-			// if ($filterProject != '') {
-			// 	$this->db->where($filterProject);
-			// }
+			if ($filterProject != '') {
+				$this->db->where($filterProject);
+			}
 			// if ($filterSubProject != '') {
 			// 	$this->db->where($filterSubProject);
 			// }
@@ -6167,7 +6167,7 @@ class Employees_model extends CI_Model
 	{
 
 
-		$dbtraxes = $this->load->database('dbtraxes', TRUE);
+		// $dbtraxes = $this->load->database('dbtraxes', TRUE);
 		$response = array();
 
 		//variabel filter (diambil dari post ajax di view)
@@ -6193,14 +6193,14 @@ class Employees_model extends CI_Model
 		}
 
 		## Filter
-		// $filterProject = "";
-		// if (($project != null) && ($project != "") && ($project != '0')) {
-		// 	$filterProject = "(
-		// 		project_id = " . $project . "
-		// 	)";
-		// } else {
-		// 	$filterProject = "";
-		// }
+		$filterProject = "";
+		if (($project != null) && ($project != "") && ($project != '0')) {
+			$filterProject = "(
+				xin_employees.project_id = " . $project . "
+			)";
+		} else {
+			$filterProject = "";
+		}
 
 		// $filterSubProject = "";
 		// if (($sub_project != null) && ($sub_project != "") && ($sub_project != '0')) {
@@ -6236,6 +6236,7 @@ class Employees_model extends CI_Model
 		$this->db->select('xin_employees.first_name');
 		$this->db->select('xin_employees.project_id');
 		$this->db->select('xin_projects.title');
+		$this->db->select('xin_projects_sub.sub_project_name');
 		$this->db->select('xin_employees.designation_id');
 		$this->db->select('xin_designations.designation_name');
 		$this->db->select('xin_employees.ktp_no');
@@ -6258,9 +6259,9 @@ class Employees_model extends CI_Model
 		if ($searchQuery != '') {
 			$this->db->where($searchQuery);
 		}
-		// if ($filterProject != '') {
-		// 	$dbtraxes->where($filterProject);
-		// }
+		if ($filterProject != '') {
+			$this->db->where($filterProject);
+		}
 		// if ($filterSubProject != '') {
 		// 	$dbtraxes->where($filterSubProject);
 		// }
@@ -6270,6 +6271,7 @@ class Employees_model extends CI_Model
 		$this->db->join('xin_projects', 'xin_projects.project_id = xin_employees.project_id', 'left');
 		$this->db->join('xin_designations', 'xin_designations.designation_id = xin_employees.designation_id', 'left');
 		$this->db->join('mt_marital', 'mt_marital.id_marital = xin_employees.marital_status', 'left');
+		$this->db->join('xin_projects_sub', 'xin_projects_sub.secid = xin_employees.sub_project_id', 'left');
 
 		$records = $this->db->get('xin_employees')->result();
 		$tes_query = $this->db->last_query();
@@ -6283,6 +6285,7 @@ class Employees_model extends CI_Model
 				$record->employee_id,
 				trim(strtoupper($record->first_name), " "),
 				strtoupper($record->title),
+				strtoupper($record->sub_project_name),
 				strtoupper($record->designation_name),
 				strtoupper($record->ktp_no),
 				strtoupper($record->kk_no),
